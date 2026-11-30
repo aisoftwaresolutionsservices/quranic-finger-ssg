@@ -21,18 +21,18 @@
 @font-face{font-family:"Ruwudu";src:url("fonts/Ruwudu-Bold.woff2") format("woff2");font-display:block}
 @font-face{font-family:"KWarsh";src:url("fonts/KFGQPC-Warsh.woff2") format("woff2");font-display:block}
 @font-face{font-family:"SchB";src:url("fonts/ScheherazadeNew-Bold.woff2") format("woff2");font-weight:700;font-display:block}
-:root{color-scheme:light dark;
- --bg:light-dark(#eef4ff,#0a1020);--ink:light-dark(#111a2e,#e8eef9);--mute:light-dark(#56637a,#a6b4cc);
- --pur:light-dark(#0a3fa8,#6fa8ff);--card:light-dark(#fff,#121c33);--line:light-dark(#d2ddf0,#2a3a5c);
+:root{color-scheme:light dark;   /* plain colours first: older phones do not understand light-dark() */
+ --bg:#eef4ff;--ink:#111a2e;--mute:#56637a;--pur:#0a3fa8;--card:#fff;--line:#d2ddf0;--err:#8e1f14;
  --gold:#c8960c;--page:#fffdf3;--txt:#111;--hi:#ffe58a}
+@media (prefers-color-scheme:dark){:root{--bg:#0a1020;--ink:#e8eef9;--mute:#a6b4cc;--pur:#6fa8ff;--card:#121c33;--line:#2a3a5c;--err:#ff9c8f}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:136px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans",system-ui,sans-serif;overflow-x:hidden;overflow-x:clip;padding-bottom:136px}
 button,select{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,select:focus-visible,.w:focus-visible,.e:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 header{background:linear-gradient(135deg,#001a6e,#0a4fd0);color:#fff;padding:5px max(4vw,10px);border-bottom:4px solid #f0c040;display:flex;align-items:center;gap:10px}
 .logo{width:40px;height:40px;flex:none;border-radius:10px;background:transparent;display:grid;place-items:center;overflow:hidden;padding:2px;color:#1a4fc0;font-weight:800}
-.logo img{width:100%;height:100%;object-fit:contain}.logo:has(img){padding:0}
+.logo img{width:100%;height:100%;object-fit:contain}.logo.img{padding:0}
 .ttl{line-height:1.2}.ttl b{font-size:16px;display:block}.ttl span{font-size:11px;color:#d6e6ff}
 .lang{margin-inline-start:auto;background:transparent;color:#fff;border:1px solid #fff7;border-radius:10px;min-height:34px;min-width:46px;font-weight:700}
 .demo{background:#f0c040;color:#2a1a00;padding:4px max(4vw,10px);font-size:12px;line-height:1.35}
@@ -94,7 +94,7 @@ main{max-width:720px;margin:0 auto;padding:4px max(3vw,6px)}
 .info{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15.5px}
 .info b{color:var(--pur)}.info .ha{margin-top:6px;font-size:17px;line-height:1.6}
 .msg{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:14.5px}
-.msg.err{border-color:#c0392b;color:light-dark(#8e1f14,#ff9c8f)}
+.msg.err{border-color:#c0392b;color:var(--err)}
 .panel{margin-top:10px;background:var(--card);border:2px solid var(--pur);border-radius:14px;padding:12px}
 .panel h3{margin:0 0 8px;font-size:16px;color:var(--pur)}
 .row{display:flex;flex-wrap:wrap;gap:8px}
@@ -104,7 +104,7 @@ main{max-width:720px;margin:0 auto;padding:4px max(3vw,6px)}
 .dl{display:inline-flex;align-items:center;background:#f0c040;color:#2a1a00;text-decoration:none;border:0}
 .leg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px 12px;font-size:14px}
 .leg span{display:flex;gap:8px;align-items:center}.leg i{width:16px;height:16px;border-radius:4px;flex:none}
-.player{position:fixed;inset:auto 0 0 0;background:var(--card);border-top:3px solid var(--gold);padding:4px max(3vw,6px) calc(5px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px #0003;z-index:5}
+.player{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:3px solid var(--gold);padding:4px max(3vw,6px) calc(5px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px #0003;z-index:5}
 .pin{max-width:720px;margin:0 auto}
 .speedl{display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:#2c3e9e;margin:0 4px 1px;line-height:1.2}
 .speed{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;background:#dff1fb;border:2px solid #7cc3ea;border-radius:10px;padding:3px}
@@ -118,7 +118,7 @@ main{max-width:720px;margin:0 auto;padding:4px max(3vw,6px)}
 footer{text-align:center;color:var(--mute);font-size:13px;padding:20px 12px}
 footer img{height:80px;background:#fff;border-radius:10px;padding:5px;display:block;margin:0 auto 6px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-#splash{position:fixed;inset:0;overflow-y:auto;z-index:99;background:linear-gradient(#0a3fa8,#001175);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px 20px 56px;gap:6px}
+#splash{position:fixed;top:0;left:0;right:0;bottom:0;overflow-y:auto;z-index:99;background:linear-gradient(#0a3fa8,#001175);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px 20px 56px;gap:6px}
 #splash[hidden],#splash img[hidden]{display:none}
 #splash .appname{font-size:clamp(24px,7vw,32px);font-weight:800;color:#fff;letter-spacing:.5px;line-height:1.15;text-shadow:0 2px 8px #0007;margin-bottom:4px}
 #splash .pre{color:#f0c040;font-size:14px;letter-spacing:2px}
@@ -309,7 +309,7 @@ function setRiw(){
  RW.pages.forEach((P,i)=>P.l.forEach(ln=>{if(ln[0]==='w')ln[1].forEach(it=>{if(it[0]!=='r'&&!((it[0]+':'+it[1]) in ayPage))ayPage[it[0]+':'+it[1]]=i})}));
  RW.list=Object.keys(isW()?D.warsh.n:D.sur).map(Number).sort((a,b)=>a-b);   // Warsh: Juz 30 only. Hafs: all 114
  RW.list.forEach(s=>{if(RW.bism&&s!==9&&s!==1)AY.push({s,a:0});for(let a=1;a<=RW.n(s);a++)AY.push({s,a})});   // Al-Fatiha's Bismillah is its ayah 1
- if(!(st.pg>=0&&st.pg<RW.pages.length))st.pg=ayPage['78:1']??0;            // first visit: open at An-Naba (where learners start)
+ if(!(st.pg>=0&&st.pg<RW.pages.length))st.pg=ayPage['78:1']!=null?ayPage['78:1']:0;            // first visit: open at An-Naba (where learners start)
  document.querySelectorAll('#riw button').forEach(b=>b.classList.toggle('on',b.dataset.r===st.riw));
 }
 function meaning(s,a){
@@ -469,7 +469,7 @@ function showSponsor(today){
  const im=d.querySelector('img.ph');im.hidden=false;im.onerror=()=>{im.hidden=true};im.src=S.img;
  $('splPre').textContent=S.pre[lg];d.querySelector('h2').textContent=S.name;
  d.querySelector('.role').textContent=S.role[lg];d.querySelector('p').textContent=S.msg[lg];
- const wh=d.querySelector('.who');wh.replaceChildren(...(S.for?S.for[lg]:[]).map(t=>{const e=document.createElement('span');e.textContent=t;return e}));
+ const wh=d.querySelector('.who');wh.innerHTML='';(S.for?S.for[lg]:[]).forEach(t=>{const e=document.createElement('span');e.textContent=t;wh.appendChild(e)});
  const bar=d.querySelector('.bar i');bar.style.animation='none';void bar.offsetWidth;bar.style.animation='';
  d.style.setProperty('--t',(S.secs||3)+'s');d.hidden=false;
  clearTimeout(showSponsor.t);showSponsor.t=setTimeout(()=>d.hidden=true,(S.secs||3)*1000);
@@ -626,7 +626,7 @@ $('fzPlus').onclick=()=>size(2);$('fzMinus').onclick=()=>size(-2);
 $('riw').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.r===st.riw)return;playing=false;stopAll();
  const cs=firstOnPage().s;                       // stay on the same surah when switching
  st.riw=b.dataset.r;st.sel=null;note('');setRiw();
- const pg=ayPage[cs+':1'];st.pg=pg!=null?pg:(ayPage['78:1']??0);if(pg==null)note(L().warshOnly);
+ const pg=ayPage[cs+':1'];st.pg=pg!=null?pg:(ayPage['78:1']!=null?ayPage['78:1']:0);if(pg==null)note(L().warshOnly);
  save();words();drawPage();info();pens();status()};
 $('dark').onclick=()=>{st.dark=!st.dark;save();tools()};
 $('nextP').onclick=()=>goPage(st.pg+1);$('prevP').onclick=()=>goPage(st.pg-1);
@@ -638,7 +638,7 @@ $('mushaf').addEventListener('touchend',e=>{if(x0===null)return;const dx=e.chang
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{fit();tipShow()},150)});
 
 /* ===== 9. START ===== */
-blobSrc(CONFIG.APP_ICON).then(src=>{const i=new Image();i.alt='Digital Quranic Finger';i.src=src;$('logo1').textContent='';$('logo1').appendChild(i)}).catch(e=>console.error('logo',e));
+blobSrc(CONFIG.APP_ICON).then(src=>{const i=new Image();i.alt='Digital Quranic Finger';i.src=src;$('logo1').textContent='';$('logo1').classList.add('img');$('logo1').appendChild(i)}).catch(e=>console.error('logo',e));
 blobSrc(CONFIG.LOGO_FULL).then(src=>{$('logo2').src=src;$('logo2').hidden=false}).catch(e=>console.error('logo',e));
 words();
 showSponsor();
