@@ -194,8 +194,8 @@ footer a.web:active{opacity:.8}
 /* ===== 1. SETTINGS (change these when deploying) ===== */
 const CONFIG={
  DEMO_MODE:false,                                  // true = review copy (yellow test bar). false = live site
- LOCAL_AUDIO:true,                                 // true = play the Abdul Basit / Al-Dosary files kept in /audio (works offline). false = stream from EveryAyah
- DATA_URL:'data/juz30.json',                       // live: one file per juz or the whole Mushaf
+ LOCAL_AUDIO:true,                                 // true = Juz 30 with Abdul Basit plays from the files in /audio (offline). Other surahs/reciters always stream from EveryAyah
+ DATA_URL:'data/quran.json',                       // the whole Mushaf: 604 pages, 6236 ayahs (Hafs) + Juz 30 Warsh
  DEMO_AUDIO:'audio/',                              // demo: one Abdul Basit file per surah + ayah cue times (data.cue)
  AYAH_BASE:'https://everyayah.com/data/',          // live: {reciter}/SSSAAA.mp3
  WORD_BASE:'https://audio.qurancdn.com/wbw/',      // live: SSS_AAA_WWW.mp3 (verify on live site)
@@ -215,7 +215,7 @@ const CONFIG={
   courtesy:{ha:'Ta hannun Shugaban SSG: Ali Mohammed',en:'Courtesy: SSG Chairman, Ali Mohammed'},   // '' = no courtesy line
   until:'2027-01-15',                               // last day shown (campaign ends) — CONFIRM with the client
   secs:15},
- STORE:'dqf.v1'
+ STORE:'dqf.v2'
 };
 /* ===== 2. WORDS (Hausa / English) ===== */
 const T={
@@ -229,7 +229,7 @@ const T={
   cmpT:'Kwatanta muryarka da ta mai karatu',s1:'1. Saurari ayar',s2:'● 2. Naɗi muryarka',stop:'■ Tsaya',s3:'▶ 3. Kwatanta',
   pick:'Zaɓi aya da farko — taɓa lambar aya a shafin.',recNow:'Ana naɗawa… karanta ayar yanzu.',recOk:'An naɗa. Danna Kwatanta.',noRec:'Ka naɗa muryarka tukuna.',
   micErr:'Ba a samu makirufo ba. A shafin gaskiya zai yi aiki idan ka ba da izini.',dl:'⬇ Sauke sautin surar (MP3)',
-  rep:'Maimaitawa {a}/{b}',turn:'Lokacinka ne — karanta',gap:'Ba ni lokaci',warshAudio:'GWAJI: sautin Warsh ba ya cikin gwajin nan. A shafin gaskiya za a ji Sheikh Ibrahim Al-Dosary (Warsh).',warshMean:'Fassara (lambar Hafs {h})',white:'Bango fari',black:'Bango baƙi',loopOff:'Maimaita sura: A\'a',loopOn:'Maimaita sura: Ee',again:'Ana maimaita Suratu {s} — karo na {n}.',tapSur:'Ana karanta Suratu {s}, sannan za a ci gaba da surori masu biyo baya.',tapSurLoop:'Ana karanta Suratu {s}, kuma za a maimaita ta har ka danna Dakata.',endAll:'An kammala Juz 30 (har An-Nas). Ma sha Allah!',big:'Babban rubutu',exact:'Shafi kamar Mushaf',
+  rep:'Maimaitawa {a}/{b}',turn:'Lokacinka ne — karanta',gap:'Ba ni lokaci',warshAudio:'GWAJI: sautin Warsh ba ya cikin gwajin nan. A shafin gaskiya za a ji Sheikh Ibrahim Al-Dosary (Warsh).',warshMean:'Fassara (lambar Hafs {h})',white:'Bango fari',black:'Bango baƙi',loopOff:'Maimaita sura: A\'a',loopOn:'Maimaita sura: Ee',again:'Ana maimaita Suratu {s} — karo na {n}.',tapSur:'Ana karanta Suratu {s}, sannan za a ci gaba da surori masu biyo baya.',tapSurLoop:'Ana karanta Suratu {s}, kuma za a maimaita ta har ka danna Dakata.',endAll:'An kammala karatu har zuwa An-Nas. Ma sha Allah!',warshOnly:'Warsh da Kano suna Juz 30 kaɗai a yanzu (An-Naba zuwa An-Nas).',loading:'Ana buɗe Alƙur\'ani…',big:'Babban rubutu',exact:'Shafi kamar Mushaf',
   src:'Shafuka: tsarin Mushafin Madina (layi 15). Tajwidi: Quran.com. Fassara: Sheikh Abubakar Mahmud Gumi. Sauti: EveryAyah.',
   L:{m6:'Madd lāzim — 6',m4:'Madd wājib — 4/5',mj:'Madd jā\'iz — 2/4/6',m2:'Madd ṭabī\'ī — 2',q:'Qalqala',gn:'Ghunna',ik:'Ikhfā\'',iq:'Iqlāb',dg:'Idghām da ghunna',dn:'Idghām ba ghunna',dm:'Idghām mutajānisain',sl:'Ba a furtawa'}},
  en:{tag:'Tap a word to hear it — your finger is the Qur\'an pen',tajweed:'Tajweed',mean:'Meaning',cmp:'Voice compare',reciter:'Reciter',repeat:'Repeat',listen:'Listen',
@@ -242,7 +242,7 @@ const T={
   cmpT:'Compare your voice with the qari',s1:'1. Hear the ayah',s2:'● 2. Record yourself',stop:'■ Stop',s3:'▶ 3. Compare',
   pick:'Choose an ayah first — tap an ayah number on the page.',recNow:'Recording… recite the ayah now.',recOk:'Recorded. Press Compare.',noRec:'Record your voice first.',
   micErr:'No microphone here. It works on the live site once you allow it.',dl:'⬇ Download surah sound (MP3)',
-  rep:'Repeat {a}/{b}',turn:'Your turn — recite',gap:'Give me time',warshAudio:'DEMO: Warsh sound is not in this demo. The live site plays Sheikh Ibrahim Al-Dosary (Warsh).',warshMean:'Meaning (Hafs number {h})',white:'White page',black:'Black page',loopOff:'Repeat surah: No',loopOn:'Repeat surah: Yes',again:'Repeating Surah {s} — round {n}.',tapSur:'Playing Surah {s}, then continuing with the next surahs.',tapSurLoop:'Playing Surah {s} and repeating it until you press Pause.',endAll:'Juz 30 finished (to An-Nas). Ma sha Allah!',big:'Big text',exact:'Exact Mushaf page',
+  rep:'Repeat {a}/{b}',turn:'Your turn — recite',gap:'Give me time',warshAudio:'DEMO: Warsh sound is not in this demo. The live site plays Sheikh Ibrahim Al-Dosary (Warsh).',warshMean:'Meaning (Hafs number {h})',white:'White page',black:'Black page',loopOff:'Repeat surah: No',loopOn:'Repeat surah: Yes',again:'Repeating Surah {s} — round {n}.',tapSur:'Playing Surah {s}, then continuing with the next surahs.',tapSurLoop:'Playing Surah {s} and repeating it until you press Pause.',endAll:'Finished — up to An-Nas. Ma sha Allah!',warshOnly:'Warsh and Kano cover Juz 30 only for now (An-Naba to An-Nas).',loading:'Opening the Qur\'an…',big:'Big text',exact:'Exact Mushaf page',
   src:'Pages: Madinah Mushaf line layout (15 lines). Tajweed: Quran.com. Meaning: Sheikh Abubakar Mahmud Gumi (Hausa). Audio: EveryAyah.',
   L:{m6:'Necessary madd — 6',m4:'Obligatory madd — 4/5',mj:'Permissible madd — 2/4/6',m2:'Natural madd — 2',q:'Qalqalah',gn:'Ghunnah',ik:'Ikhfa\'',iq:'Iqlab',dg:'Idgham with ghunnah',dn:'Idgham without ghunnah',dm:'Idgham (similar letters)',sl:'Not pronounced'}}
 };
@@ -254,8 +254,9 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 
 /* ===== 3. STATE + SAVED SETTINGS (this phone only) ===== */
 let D=null,AY=[],ayPage={};                       // AY = reading order [{s,a}] (a:0 = Bismillah)
-let st={pg:0,sel:null,lang:'ha',sp:1,r:1,gap:false,col:true,mean:true,rec:CONFIG.RECITERS[0][0],panel:'',big:innerWidth<600,bfs:30,dark:false,loop:false,riw:'hafs'};
-try{Object.assign(st,JSON.parse(localStorage.getItem(CONFIG.STORE)||'{}'))}catch(e){}
+let st={pg:-1,sel:null,lang:'ha',sp:1,r:1,gap:false,col:true,mean:true,rec:CONFIG.RECITERS[0][0],panel:'',big:innerWidth<600,bfs:30,dark:false,loop:false,riw:'hafs'};
+try{const sv=localStorage.getItem(CONFIG.STORE);if(sv)Object.assign(st,JSON.parse(sv));
+ else{const o=JSON.parse(localStorage.getItem('dqf.v1')||'{}');delete o.pg;delete o.sel;delete o.riw;Object.assign(st,o)}}catch(e){}   // keep old Juz-30 settings, but not its page position
 if(!CONFIG.RECITERS.some(r=>r[0]===st.rec))st.rec=CONFIG.RECITERS[0][0];
 const save=()=>{try{localStorage.setItem(CONFIG.STORE,JSON.stringify(st))}catch(e){}};
 const L=()=>T[st.lang];
@@ -306,8 +307,9 @@ function setRiw(){
  }else RW={pages:D.pages,n:s=>D.sur[s].n,bas:D.bas,word:wordHtml,bism:true};
  AY=[];ayPage={};
  RW.pages.forEach((P,i)=>P.l.forEach(ln=>{if(ln[0]==='w')ln[1].forEach(it=>{if(it[0]!=='r'&&!((it[0]+':'+it[1]) in ayPage))ayPage[it[0]+':'+it[1]]=i})}));
- Object.keys(D.sur).map(Number).sort((a,b)=>a-b).forEach(s=>{if(RW.bism&&s!==9)AY.push({s,a:0});for(let a=1;a<=RW.n(s);a++)AY.push({s,a})});
- if(!(st.pg>=0&&st.pg<RW.pages.length))st.pg=0;
+ RW.list=Object.keys(isW()?D.warsh.n:D.sur).map(Number).sort((a,b)=>a-b);   // Warsh: Juz 30 only. Hafs: all 114
+ RW.list.forEach(s=>{if(RW.bism&&s!==9&&s!==1)AY.push({s,a:0});for(let a=1;a<=RW.n(s);a++)AY.push({s,a})});   // Al-Fatiha's Bismillah is its ayah 1
+ if(!(st.pg>=0&&st.pg<RW.pages.length))st.pg=ayPage['78:1']??0;            // first visit: open at An-Naba (where learners start)
  document.querySelectorAll('#riw button').forEach(b=>b.classList.toggle('on',b.dataset.r===st.riw));
 }
 function meaning(s,a){
@@ -315,6 +317,7 @@ function meaning(s,a){
  const m=D.warsh.map[s+':'+a];if(!m)return '';
  return fill(L().warshMean,{h:m[0]+':'+m[1].join(', ')})+' — '+m[1].map(h=>D.ha[m[0]+':'+h]||'').join(' ');
 }
+const JUZ=[1,22,42,62,82,102,121,142,162,182,201,222,242,262,282,302,322,342,362,382,402,422,442,462,482,502,522,542,562,582];   // first page of each juz
 function drawPage(){
  const P=RW.pages[st.pg],l=L();
  let h='';
@@ -337,7 +340,7 @@ function drawPage(){
  $('pg').classList.toggle('plain',!st.col||isW());$('pg').classList.toggle('warsh',st.riw==='warsh');$('pg').classList.toggle('kanop',st.riw==='kano');$('pg').classList.toggle('big',st.big||isW());$('pg').style.setProperty('--bfs',st.bfs+'px');
  $('pgNo').textContent=`${l.page} ${P.p}`;
  const ss=[...new Set(P.l.filter(x=>x[0]==='w').flatMap(x=>x[1].filter(i=>i[0]!=='r').map(i=>i[0])))];
- $('pgSur').textContent='Juz 30 · '+ss.map(s=>D.sur[s].tr).join(' · ');
+ $('pgSur').textContent='Juz '+(isW()?30:JUZ.filter(x=>x<=P.p).length)+' · '+ss.map(s=>D.sur[s].tr).join(' · ');
  $('selS').value=String(ss[0]);
  mark();fit();
 }
@@ -427,7 +430,7 @@ function words(){
   [['▶ Splash',()=>showSponsor()],['⏭ After 15 Jan 2027',()=>{showSponsor(new Date('2027-01-16'));note('Test: campaign ended — splash and footer hidden.')}],['🖼 Broken photo',()=>{const o=CONFIG.SPONSOR.img;CONFIG.SPONSOR.img='img/missing.jpg';showSponsor();CONFIG.SPONSOR.img=o}]]
   .forEach(([t,f])=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;dt.append(b)});$('demo').append(dt)}
  if(sponsorActive()){const S=CONFIG.SPONSOR;$('sponsFoot').textContent=(st.lang==='en'?'Presented by ':'Tare da gudummawar ')+S.name+(S.courtesy&&S.courtesy[st.lang]?' · '+S.courtesy[st.lang]:'');$('sponsFoot').hidden=false}
- $('selS').innerHTML=Object.keys(D?D.sur:{}).map(s=>`<option value="${s}">${s}. ${esc(D.sur[s].tr)} — ${esc(D.sur[s].ar)}</option>`).join('');
+ $('selS').innerHTML=(D&&RW?RW.list:[]).map(s=>`<option value="${s}">${s}. ${esc(D.sur[s].tr)} — ${esc(D.sur[s].ar)}</option>`).join('');
  pens();speedBar();panel();status();tools();
 }
 /* A− / A+ and the white/black page switch: always at the top while scrolling */
@@ -485,19 +488,23 @@ function ayahSrc(s,a){
   const got=blobs.has(u)?Promise.resolve(blobs.get(u)):blobSrc(u).then(x=>{blobs.set(u,x);return x});
   return got.then(src=>a===0?{src}:{src,t0:c[hs[0]-1][0],t1:c[hs[hs.length-1]-1][1]});
  }
- if(!CONFIG.LOCAL_AUDIO)return Promise.resolve({src:CONFIG.AYAH_BASE+st.rec+'/'+(a===0?'001001':code(s,a))+'.mp3'});
+ if(a!==0&&!isLocal(s))return Promise.resolve({src:CONFIG.AYAH_BASE+st.rec+'/'+code(s,a)+'.mp3'});   // stream (needs internet)
  const u=CONFIG.DEMO_AUDIO+(a===0?'bas':String(s).padStart(3,'0'))+'.mp3';
  const cue=a===0?null:D.cue[s][a-1];               // [start,end] seconds inside the surah file
  const got=blobs.has(u)?Promise.resolve(blobs.get(u)):blobSrc(u).then(x=>{blobs.set(u,x);return x});
  return got.then(src=>({src,t0:cue?cue[0]:0,t1:cue?cue[1]:0}));
 }
+/* Juz 30 recited by Abdul Basit is stored inside the app; everything else streams */
+function isLocal(s){return CONFIG.LOCAL_AUDIO&&st.rec===CONFIG.RECITERS[0][0]&&!!(D&&D.cue&&D.cue[s])}
+const pre=new Audio();pre.preload='auto';      // loads the next ayah early so online playback has no gap
+function prefetch(i){const it=AY[i];if(!it||!it.a||isW()||isLocal(it.s))return;pre.src=CONFIG.AYAH_BASE+st.rec+'/'+code(it.s,it.a)+'.mp3'}
 function wordSrc(s,a,p){return Promise.resolve({src:CONFIG.WORD_BASE+String(s).padStart(3,'0')+'_'+String(a).padStart(3,'0')+'_'+String(p).padStart(3,'0')+'.mp3'})}
 function unlock(){if(!audio.src||audio.paused&&!audio.currentTime){const s=audio.src;audio.src=SILENT;audio.play().catch(()=>{})}}
 function stopAll(){token++;stopAt=0;endCb=null;clearTimeout(timer);audio.pause();phase=''}
 let stopAt=0,endCb=null;
 function finish(my,ms){if(my!==token)return;stopAt=0;const cb=endCb;endCb=null;cb&&cb(ms)}
 audio.addEventListener('timeupdate',()=>{if(stopAt&&audio.currentTime>=stopAt){audio.pause();finish(token,(stopAt-(audio._t0||0))*1000/st.sp)}});
-function playSrc(p,onEnd){
+function playSrc(p,onEnd,fb){                 // fb = plan B if this sound cannot load
  const my=++token;stopAt=0;
  p.then(x=>{if(my!==token)return;
   if(x.rest&&x.rest.length){const more=x.rest,cb=onEnd;onEnd=()=>playSrc(Promise.resolve({src:more[0],rest:more.slice(1)}),cb)}
@@ -507,15 +514,16 @@ function playSrc(p,onEnd){
   audio.src=x.src;audio.defaultPlaybackRate=st.sp;
   return new Promise((ok,bad)=>{audio.onloadedmetadata=()=>{audio.onloadedmetadata=null;go().then(ok,bad)};audio.onerror=()=>bad(audio.error||new Error('load'))});
  })
-  .catch(err=>{if(my===token){console.error('audio',err);playing=false;note(err&&err.warsh?L().warshAudio:L().audioErr,!(err&&err.warsh));status();mark()}});
+  .catch(err=>{if(my===token&&fb){console.warn('audio fallback',err);playSrc(fb(),onEnd);return}
+   if(my===token){console.error('audio',err);playing=false;note(err&&err.warsh?L().warshAudio:L().audioErr,!(err&&err.warsh));status();mark()}});
 }
 /* tap a word */
 function tapWord(s,a,p,el){
  playing=false;stopAll();note('');
  document.querySelectorAll('.w.tap').forEach(x=>x.classList.remove('tap'));el.classList.add('tap');
  setTimeout(()=>el.classList.remove('tap'),1600);
- if(CONFIG.LOCAL_AUDIO){if(CONFIG.DEMO_MODE&&!demoWordShown){note(L().demoWord);demoWordShown=true}playSrc(ayahSrc(s,a))}   // local files have no word-by-word audio: play the ayah
- else playSrc(isW()?ayahSrc(s,a):wordSrc(s,a,p));   // no word-by-word Warsh audio yet: play the ayah
+ if(isW()||isLocal(s)){if(CONFIG.DEMO_MODE&&!demoWordShown){note(L().demoWord);demoWordShown=true}playSrc(ayahSrc(s,a))}   // stored files are whole surahs: play the ayah
+ else playSrc(wordSrc(s,a,p),null,()=>ayahSrc(s,a));   // online: the single word; if that sound is missing, the ayah
  status();
 }
 /* tap an ayah number: select it, show meaning, play it with repeats */
@@ -527,6 +535,7 @@ function tapAyah(s,a){
 function playCur(single){
  const it=AY[cur];if(!it){playing=false;status();return}
  phase='';status();mark();
+ prefetch(cur+1);
  playSrc(ayahSrc(it.s,it.a),ms=>{
   const R=it.a?st.r:1;
   const next=()=>{phase='';if(rep<R){rep++;playCur(single);return}
@@ -577,7 +586,7 @@ $('pens').addEventListener('click',e=>{
  const b=e.target.closest('.pen');if(!b)return;const k=b.dataset.k;
  if(k==='tj'||k==='cmp')st.panel=st.panel===k?'':k;
  if(k==='mean'){st.mean=!st.mean;info()}
- if(k==='rec'){const i=CONFIG.LOCAL_AUDIO?0:(CONFIG.RECITERS.findIndex(r=>r[0]===st.rec)+1)%CONFIG.RECITERS.length;st.rec=CONFIG.RECITERS[i][0]}
+ if(k==='rec'){const i=(CONFIG.RECITERS.findIndex(r=>r[0]===st.rec)+1)%CONFIG.RECITERS.length;st.rec=CONFIG.RECITERS[i][0]}
  if(k==='rep')st.r=st.r===1?3:st.r===3?5:1;
  if(k==='gap')st.gap=!st.gap;
  if(k==='loop')st.loop=!st.loop;
@@ -614,7 +623,11 @@ function tapSurah(x){st.sel={s:x,a:1};save();info();loops=0;playing=true;rep=1;c
 function firstOnPage(){const ln=RW.pages[st.pg].l.find(x=>x[0]==='w');const it=ln[1].find(i=>i[0]!=='r');return{s:it[0],a:it[1]}}
 function goPage(n){if(n<0||n>=RW.pages.length)return;st.pg=n;save();drawPage();window.scrollTo({top:$('mushaf').offsetTop-8})}
 $('fzPlus').onclick=()=>size(2);$('fzMinus').onclick=()=>size(-2);
-$('riw').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.r===st.riw)return;playing=false;stopAll();st.riw=b.dataset.r;st.sel=null;note('');setRiw();save();drawPage();info();pens();status()};
+$('riw').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.r===st.riw)return;playing=false;stopAll();
+ const cs=firstOnPage().s;                       // stay on the same surah when switching
+ st.riw=b.dataset.r;st.sel=null;note('');setRiw();
+ const pg=ayPage[cs+':1'];st.pg=pg!=null?pg:(ayPage['78:1']??0);if(pg==null)note(L().warshOnly);
+ save();words();drawPage();info();pens();status()};
 $('dark').onclick=()=>{st.dark=!st.dark;save();tools()};
 $('nextP').onclick=()=>goPage(st.pg+1);$('prevP').onclick=()=>goPage(st.pg-1);
 $('selS').onchange=e=>{const v=+e.target.value;st.sel={s:v,a:1};goPage(ayPage[v+':1']);info();mark()};
@@ -629,8 +642,9 @@ blobSrc(CONFIG.APP_ICON).then(src=>{const i=new Image();i.alt='Digital Quranic F
 blobSrc(CONFIG.LOGO_FULL).then(src=>{$('logo2').src=src;$('logo2').hidden=false}).catch(e=>console.error('logo',e));
 words();
 showSponsor();
+note(L().loading);
 fetch(CONFIG.DATA_URL).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(d=>{
- D=d;
+ D=d;note('');
  setRiw();
  words();
  (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{drawPage();info()});
