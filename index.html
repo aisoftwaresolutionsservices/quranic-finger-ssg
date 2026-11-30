@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="ha">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Quranic Finger</title>
+<meta name="description" content="Saurara, karanta kuma haddace Alƙur'ani — taɓa kalma ka ji ta.">
+<meta name="theme-color" content="#0a3fa8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: patient teacher beside an elder; calm, respectful, large and clear.
+   IDEA: the talking-pen Mushaf — printed Madinah page with round orange pen buttons and a speed strip — but the finger is the pen.
+   PICTURE: the Mushaf page itself (same 15 lines as the Madinah print), tajweed coloured, every word a button.
+   COLOUR and TYPE: OIC royal purple + gold frame, orange pen buttons, parchment page; Scheherazade New (choice B) + Noto Sans.
+   LAYOUT: compact header, pen buttons row, page, meaning panel, fixed speed strip + player at the bottom. */
+@font-face{font-family:"SchB";src:url("fonts/ScheherazadeNew.woff2") format("woff2");font-display:block}
+@font-face{font-family:"Ruwudu";src:url("fonts/Ruwudu-Bold.woff2") format("woff2");font-display:block}
+@font-face{font-family:"KWarsh";src:url("fonts/KFGQPC-Warsh.woff2") format("woff2");font-display:block}
+@font-face{font-family:"SchB";src:url("fonts/ScheherazadeNew-Bold.woff2") format("woff2");font-weight:700;font-display:block}
+:root{color-scheme:light dark;
+ --bg:light-dark(#eef4ff,#0a1020);--ink:light-dark(#111a2e,#e8eef9);--mute:light-dark(#56637a,#a6b4cc);
+ --pur:light-dark(#0a3fa8,#6fa8ff);--card:light-dark(#fff,#121c33);--line:light-dark(#d2ddf0,#2a3a5c);
+ --gold:#c8960c;--page:#fffdf3;--txt:#111;--hi:#ffe58a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:136px}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible,.w:focus-visible,.e:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header{background:linear-gradient(135deg,#001a6e,#0a4fd0);color:#fff;padding:5px max(4vw,10px);border-bottom:4px solid #f0c040;display:flex;align-items:center;gap:10px}
+.logo{width:40px;height:40px;flex:none;border-radius:10px;background:transparent;display:grid;place-items:center;overflow:hidden;padding:2px;color:#1a4fc0;font-weight:800}
+.logo img{width:100%;height:100%;object-fit:contain}.logo:has(img){padding:0}
+.ttl{line-height:1.2}.ttl b{font-size:16px;display:block}.ttl span{font-size:11px;color:#d6e6ff}
+.lang{margin-inline-start:auto;background:transparent;color:#fff;border:1px solid #fff7;border-radius:10px;min-height:34px;min-width:46px;font-weight:700}
+.demo{background:#f0c040;color:#2a1a00;padding:4px max(4vw,10px);font-size:12px;line-height:1.35}
+main{max-width:720px;margin:0 auto;padding:4px max(3vw,6px)}
+.pens{display:flex;gap:4px;overflow-x:auto;padding:2px 2px 4px;scrollbar-width:none}
+.pen{flex:none;width:62px;display:flex;flex-direction:column;align-items:center;gap:1px;background:none;border:0;padding:0;font-size:10px;line-height:1.15;text-align:center;color:var(--ink)}
+.pen i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:16px;color:#fff;background:radial-gradient(circle at 35% 30%,#ffb15c,#e8640c 70%);box-shadow:0 3px 0 #a8460a,0 4px 10px #0003;border:2px solid #fff}
+.pen.on i{background:radial-gradient(circle at 35% 30%,#7de08b,#1f8a3a 70%);box-shadow:0 3px 0 #145c26,0 4px 10px #0003}
+.nav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px;align-items:center;margin-bottom:4px}
+.nav button{min-height:36px;min-width:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:20px;font-weight:700}
+.nav select{min-height:36px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 10px;font-size:15px;width:100%}
+.mushaf{background:var(--page);color:var(--txt);border:3px solid var(--gold);outline:5px double #d9c48a;outline-offset:-11px;border-radius:6px;padding:16px 12px 10px;box-shadow:0 8px 24px #001a6e22;touch-action:pan-y}
+.top{display:flex;justify-content:space-between;font-size:12px;color:#7a6a40;margin:-6px 2px 6px}
+.pg{direction:rtl;font-family:"SchB",serif}
+.ln{display:flex;align-items:baseline;white-space:nowrap;line-height:1.95;font-size:var(--fs,26px)}
+.ln>*{flex:none}.ln.j{justify-content:space-between}.ln.c{justify-content:center;gap:.35em}
+.sh{margin:6px auto 2px;width:96%;text-align:center;border:2px solid var(--gold);border-radius:30px;background:#f5ecd2;color:#0a3fa8;font-size:22px;line-height:1.7;font-family:"SchB",serif}
+.bs{text-align:center;color:#0a3fa8;font-size:var(--fs,26px);line-height:1.9}
+.w,.e{cursor:pointer;border-radius:6px;padding:0 1px;transition:background .2s}
+.e{color:#8a6a10}.r{color:#b8860b}
+.w.sel,.e.sel{background:#d9e7ff}.w.play,.e.play{background:var(--hi)}.w.tap{background:#ffd27a}
+.t-sl{color:#9b9b9b}.t-m2{color:#c98a00}.t-mj{color:#ef7a00}.t-m4{color:#e0201b}.t-m6{color:#9d0010}.t-q{color:#1d78d1}
+.t-gn{color:#1e9b3a}.t-ik{color:#3aa864}.t-iq{color:#00897b}.t-dg{color:#2e7d32}.t-dn{color:#8a8a8a}.t-dm{color:#7b4bb7}
+.plain .w i{color:inherit!important}
+.pg.big .ln{display:block;white-space:normal;text-align:center;word-spacing:.12em;font-size:var(--bfs)!important;line-height:2.15;border-bottom:1px dotted #e3d6b0;padding:2px 0}
+.pg.big .bs{font-size:var(--bfs)}
+.tools{position:sticky;top:0;z-index:4;display:flex;align-items:center;gap:4px;background:var(--bg);padding:3px 0 4px;flex-wrap:nowrap}
+.tools .fz{min-height:36px;min-width:40px;padding:0 6px;border-radius:12px;border:2px solid var(--pur);background:var(--card);color:var(--pur);font-weight:800;font-size:17px}
+.tools .fzv{min-width:24px;text-align:center;font-weight:700;font-size:15px}
+.riw{flex:none;display:flex;border:2px solid var(--pur);border-radius:12px;overflow:hidden}.riw button{min-height:34px;padding:0 6px;border:0;background:var(--card);color:var(--pur);font-weight:800;font-size:14px}.riw button.on{background:var(--pur);color:#fff}
+.pg.warsh,.pg.warsh .sh,.pg.warsh .bs{font-family:'KWarsh',serif}.pg.warsh .ln{text-align:justify!important;text-align-last:center}
+.pg.kanop,.pg.kanop .sh,.pg.kanop .bs{font-family:'Ruwudu',serif}
+.kano .kw{display:inline-grid;justify-items:start;vertical-align:baseline}.kano .kw>i{grid-area:1/1;font-style:normal}
+.kano .k0{color:#d81b1b}.kano .k1{color:#e3b400}.kano .k2{color:#1e9b3a}.kano .k3{color:var(--txt);-webkit-text-stroke:.5px var(--txt)}
+.kano .mk{display:inline-block;width:1.05em;height:.9em;vertical-align:middle;color:transparent;overflow:hidden;background:radial-gradient(circle at 50% 28%,#f2c200 0 .14em,transparent .16em),radial-gradient(circle at 24% 74%,#d81b1b 0 .14em,transparent .16em),radial-gradient(circle at 76% 74%,#d81b1b 0 .14em,transparent .16em)}
+.kano .mk.sel,.kano .mk.play{background-color:var(--hi)}
+.sw{margin-inline-start:auto;display:flex;align-items:center;gap:4px;min-height:36px;border:1px solid var(--line);border-radius:20px;background:var(--card);padding:0 6px 0 4px;flex:none;font-weight:600;font-size:14px}
+.sw .tr{width:38px;height:22px;border-radius:13px;background:#ddd;position:relative;flex:none;transition:background .2s;border:1px solid #0002}
+.sw .tr::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0005;transition:left .2s}
+.sw[aria-checked=true] .tr{background:#111}.sw[aria-checked=true] .tr::after{left:18px}
+/* black page: light letters, brighter tajweed colours */
+.mushaf.dark{--page:#0e0e10;--txt:#f4f1e8;--hi:#6b5600;outline-color:#4a3d1a}
+.sh{cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}.sh .pl{font-family:'Noto Sans',sans-serif;font-size:14px;width:30px;height:30px;border-radius:50%;background:#0a3fa8;color:#fff;display:grid;place-items:center;flex:none}
+.sh.on{background:#ffe58a;box-shadow:0 0 0 3px #c8960c}.mushaf.dark .sh.on{background:#6b5600}
+.mushaf.dark .top{color:#c9b98a}.mushaf.dark .sh{background:#1c1826;color:#c8dcff}.mushaf.dark .bs{color:#c2d6ff}
+.mushaf.dark .e{color:#e6c766}.mushaf.dark .w.sel,.mushaf.dark .e.sel{background:#1f3a73}.mushaf.dark .w.tap{background:#7a5200}
+.mushaf.dark .pg.big .ln{border-bottom-color:#3a3526}
+.mushaf.dark .t-sl{color:#8f8f8f}.mushaf.dark .t-m2{color:#ffc93c}.mushaf.dark .t-mj{color:#ffa04a}.mushaf.dark .t-m4{color:#ff6257}.mushaf.dark .t-m6{color:#ff4d6d}.mushaf.dark .t-q{color:#62b0ff}
+.mushaf.dark .t-gn{color:#4fdc6e}.mushaf.dark .t-ik{color:#86e59a}.mushaf.dark .t-iq{color:#3fd8c4}.mushaf.dark .t-dg{color:#76c97a}.mushaf.dark .t-dn{color:#a8a8a8}.mushaf.dark .t-dm{color:#c19bff}
+.mushaf{position:relative}
+.tip{position:absolute;left:8px;right:8px;z-index:3;background:#fffbe6;color:#1a1a1a;border:2px solid var(--gold);border-radius:12px;padding:8px 38px 8px 12px;box-shadow:0 8px 22px #0004;font:16px/1.55 "Noto Sans",system-ui,sans-serif;text-align:start;direction:ltr;white-space:normal;animation:tipin .2s ease-out}
+.tip[hidden]{display:none}
+.tip::before{content:"";position:absolute;top:-10px;left:calc(var(--ax,50%) - 17px);border:9px solid transparent;border-top:0;border-bottom:10px solid var(--gold)}
+.tip b{display:block;color:var(--pur);font-size:13px;line-height:1.3}
+.tip p{margin:3px 0 0;max-height:32vh;overflow:auto}
+.tip .tx{position:absolute;top:4px;right:4px;width:32px;height:32px;border-radius:50%;border:0;background:#0000000f;font-size:15px;line-height:1}
+.mushaf.dark .tip{background:#1e1b12;color:#f4f1e8}.mushaf.dark .tip b{color:var(--gold)}.mushaf.dark .tip .tx{background:#ffffff1a}
+@keyframes tipin{from{opacity:0;transform:translateY(-4px)}}
+.info{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15.5px}
+.info b{color:var(--pur)}.info .ha{margin-top:6px;font-size:17px;line-height:1.6}
+.msg{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:14.5px}
+.msg.err{border-color:#c0392b;color:light-dark(#8e1f14,#ff9c8f)}
+.panel{margin-top:10px;background:var(--card);border:2px solid var(--pur);border-radius:14px;padding:12px}
+.panel h3{margin:0 0 8px;font-size:16px;color:var(--pur)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.row button,.dl{min-height:46px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:15px}
+.row button.on{background:var(--pur);color:#fff;border-color:var(--pur)}
+.rec{background:#c62828!important;color:#fff!important;border-color:#c62828!important}
+.dl{display:inline-flex;align-items:center;background:#f0c040;color:#2a1a00;text-decoration:none;border:0}
+.leg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px 12px;font-size:14px}
+.leg span{display:flex;gap:8px;align-items:center}.leg i{width:16px;height:16px;border-radius:4px;flex:none}
+.player{position:fixed;inset:auto 0 0 0;background:var(--card);border-top:3px solid var(--gold);padding:4px max(3vw,6px) calc(5px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px #0003;z-index:5}
+.pin{max-width:720px;margin:0 auto}
+.speedl{display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:#2c3e9e;margin:0 4px 1px;line-height:1.2}
+.speed{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;background:#dff1fb;border:2px solid #7cc3ea;border-radius:10px;padding:3px}
+.speed button{min-height:30px;border-radius:6px;border:2px solid #0002;font-weight:800;font-size:15px;padding:0}
+.speed .y{background:#f6e94a;color:#4a3b00}.speed .g{background:#25a244;color:#fff}.speed .rd{background:#e5322d;color:#fff}
+.speed .on{outline:3px solid #2c3e9e;outline-offset:1px;transform:scale(1.04)}
+.ctl{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:6px;margin-top:4px;align-items:center}
+.ctl button{min-height:42px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:16px}
+#play{background:var(--pur);color:#fff;border-color:var(--pur);font-size:19px}
+.st{font-size:11.5px;color:var(--mute);text-align:center;margin-top:2px;min-height:15px;line-height:1.25}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:20px 12px}
+footer img{height:80px;background:#fff;border-radius:10px;padding:5px;display:block;margin:0 auto 6px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+#splash{position:fixed;inset:0;overflow-y:auto;z-index:99;background:linear-gradient(#0a3fa8,#001175);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px 20px 56px;gap:6px}
+#splash[hidden],#splash img[hidden]{display:none}
+#splash .appname{font-size:clamp(24px,7vw,32px);font-weight:800;color:#fff;letter-spacing:.5px;line-height:1.15;text-shadow:0 2px 8px #0007;margin-bottom:4px}
+#splash .pre{color:#f0c040;font-size:14px;letter-spacing:2px}
+#splash .applogo{width:min(40vw,170px);height:auto;filter:drop-shadow(0 4px 10px #0006)}
+#splash img.ph{width:min(36vw,150px);height:auto;aspect-ratio:5/6;object-fit:cover;border:4px solid #c8960c;border-radius:14px;background:#fff}
+#splash h2{margin:6px 0 0;font-size:24px}
+#splash .role{color:#f0c040;font-weight:700;font-size:16px}
+#splash p{max-width:330px;margin:4px 0;font-size:17px;line-height:1.4}
+#splash .who{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:4px}#splash .who span{background:#ffffff1f;border:1px solid #c8960c;color:#fff;border-radius:20px;padding:5px 12px;font-size:15px;font-weight:600}
+#splash .bar{width:200px;height:5px;background:#ffffff33;border-radius:3px;overflow:hidden;margin-top:10px}
+#splash .bar i{display:block;height:100%;width:0;background:#c8960c;animation:spl var(--t,3s) linear forwards}
+@keyframes spl{to{width:100%}}
+#splash .cour{margin-top:8px;color:#f0c040;font-weight:700;font-size:15px;border-top:1px solid #ffffff44;padding-top:6px}
+#splash .cour[hidden]{display:none}
+#splash small{position:absolute;bottom:14px;left:0;right:0;font-size:12px;opacity:.85}
+#splash .x{position:absolute;top:12px;right:12px;background:#ffffff22;color:#fff;border:0;border-radius:20px;padding:6px 12px;font-size:14px}
+.spons{color:var(--pur);font-weight:700}
+.dtools{margin-top:3px}.dtools button{font-size:12px;padding:2px 8px;margin-right:6px;border-radius:6px;border:1px solid #2a1a00;background:#fff8}
+footer a.web{display:inline-block;margin:8px 0 6px;padding:8px 16px;border-radius:20px;background:var(--pur);color:#fff;font-weight:700;text-decoration:none}
+footer a.web:active{opacity:.8}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo" id="logo1">aj</div>
+ <div class="ttl"><b>Digital Quranic Finger</b><span id="tTag"></span></div>
+ <button class="lang" id="lang" aria-label="Language">EN</button>
+</header>
+<div id="splash" hidden role="dialog" aria-label="Welcome">
+ <button class="x" id="splX">✕</button>
+ <div class="appname">Digital Quranic Finger</div>
+ <img class="applogo" src="img/icon-512.png" alt="Digital Quranic Finger" onerror="this.remove()">
+ <div class="pre" id="splPre"></div>
+ <img class="ph" alt="">
+ <h2></h2><div class="role"></div>
+ <p></p>
+ <div class="who"></div>
+ <div class="cour" hidden></div>
+ <div class="bar"><i></i></div>
+ <small>Powered by AHLIY IMAM SOFTWARE SOLUTIONS (A.I. Software Solutions)</small>
+</div>
+<div class="demo" id="demo" hidden></div>
+<main>
+ <div class="pens" id="pens"></div>
+ <div class="tools"><button class="fz" id="fzMinus" aria-label="Smaller Arabic text">A−</button><span class="fzv" id="fzv"></span><button class="fz" id="fzPlus" aria-label="Bigger Arabic text">A+</button>
+  <div class="riw" id="riw"><button data-r="hafs">Hafs</button><button data-r="warsh">Warsh</button><button data-r="kano">Kano</button></div>
+  <button class="sw" id="dark" role="switch" aria-checked="false"><span class="tr"></span><span id="tDark"></span></button></div>
+ <div class="nav">
+  <button id="nextP" aria-label="Next page">‹</button>
+  <select id="selS" aria-label="Surah"></select>
+  <button id="prevP" aria-label="Previous page">›</button>
+ </div>
+ <section class="mushaf" id="mushaf">
+  <div class="top"><span id="pgNo"></span><span id="pgSur"></span></div>
+  <div class="pg" id="pg" dir="rtl" lang="ar"></div>
+  <div class="tip" id="tip" hidden role="status" aria-live="polite"><button class="tx" id="tipX" aria-label="Close">✕</button><b></b><p lang="ha"></p></div>
+ </section>
+ <div id="note"></div>
+ <div id="panel"></div>
+ <div class="info" id="info"></div>
+</main>
+<footer><img id="logo2" alt="AHLIY IMAM" hidden><span class="spons" id="sponsFoot" hidden></span><br><b>AHLIY IMAM SOFTWARE SOLUTIONS (A.I. Software Solutions)</b><br><a class="web" href="https://sites.google.com/view/aisoftwaressolutions" target="_blank" rel="noopener">🌐 Visit our website</a><br><span id="tSrc"></span></footer>
+<div class="player"><div class="pin">
+ <div class="speedl"><span>Voice Speed</span><span>سرعة القراءة</span></div>
+ <div class="speed" id="speed"></div>
+ <div class="ctl"><button id="prevA">‹</button><button id="play"></button><button id="nextA">›</button></div>
+ <div class="st" id="st"></div>
+</div></div>
+<audio id="audio" preload="auto"></audio>
+<audio id="mine"></audio>
+<script>
+{
+/* ===== 1. SETTINGS (change these when deploying) ===== */
+const CONFIG={
+ DEMO_MODE:false,                                  // true = review copy (yellow test bar). false = live site
+ LOCAL_AUDIO:true,                                 // true = play the Abdul Basit / Al-Dosary files kept in /audio (works offline). false = stream from EveryAyah
+ DATA_URL:'data/juz30.json',                       // live: one file per juz or the whole Mushaf
+ DEMO_AUDIO:'audio/',                              // demo: one Abdul Basit file per surah + ayah cue times (data.cue)
+ AYAH_BASE:'https://everyayah.com/data/',          // live: {reciter}/SSSAAA.mp3
+ WORD_BASE:'https://audio.qurancdn.com/wbw/',      // live: SSS_AAA_WWW.mp3 (verify on live site)
+ RECITERS:[['Abdul_Basit_Murattal_192kbps','Abdul Basit'],['Alafasy_128kbps','Al-Afasy'],['Minshawy_Murattal_128kbps','Al-Minshawi']],
+ WARSH_BASE:'https://cdn.jsdelivr.net/gh/QuranHub/quran-audio-warsh-ibrahim-aldosary@main/verses/',  // live: Ibrahim Al-Dosary (Warsh), files named by Hafs ayah numbers
+ DOWNLOAD_PAGE:'https://surahquran.com/English/Abdulbaset/{s}.html',
+ APP_ICON:'img/icon-192.png',LOGO_ICON:'img/logo-icon.png',LOGO_FULL:'img/logo-full.png',
+ SPEEDS:[['1/2X',.5,'y'],['1/3X',.67,'y'],['1/4X',.75,'y'],['=',1,'g'],['1X',1.25,'rd'],['2X',1.5,'rd'],['3X',2,'rd']],
+ SPONSOR:{on:true,                                  // false = no sponsor at all
+  img:'img/sponsor.jpg',                            // cropped from his SSG Digital Network poster; swap for original photo when supplied
+  name:"Dr. Jamilu Isyaku Gwamna",
+  role:{ha:'Ɗan takarar Gwamnan Jihar Gombe',en:'Gombe State Governorship Candidate'},
+  msg:{ha:"Kyauta daga SSG Digital Network ga al'ummar Jihar Gombe: ka saurara, ka karanta, ka haddace Alƙur'ani mai girma.",
+       en:"A gift from SSG Digital Network to the people of Gombe State: listen to, read and memorise the Glorious Qur'an."},
+  for:{ha:['👴 Manya','🧒 Yara','📖 Masu hadda'],en:['👴 Elders','🧒 Children','📖 Memorisers']},
+  pre:{ha:'TARE DA GUDUMMAWAR',en:'PRESENTED BY'},
+  courtesy:{ha:'Ta hannun Shugaban SSG: Ali Mohammed',en:'Courtesy: SSG Chairman, Ali Mohammed'},   // '' = no courtesy line
+  until:'2027-01-15',                               // last day shown (campaign ends) — CONFIRM with the client
+  secs:15},
+ STORE:'dqf.v1'
+};
+/* ===== 2. WORDS (Hausa / English) ===== */
+const T={
+ ha:{tag:'Taɓa kalma ka ji ta — yatsanka ne alƙalamin karatu',tajweed:'Tajwidi',mean:'Fassara',cmp:'Kwatanta murya',reciter:'Mai karatu',repeat:'Maimaita',listen:'Saurara',
+  play:'▶ Saurara',pause:'❚❚ Dakata',page:'Shafi',ayah:'Aya',sur:'Sura',
+  tip:'Taɓa sunan sura (▶): a karanta surar gaba ɗaya. Taɓa kalma: ka ji kalmar. Taɓa lambar aya (da\'ira): ka ji ayar da ma\'anarta.',
+  demo:'GWAJI · Juz 30 · taɓa kalma = ayar gaba ɗaya · naɗa murya: shafin gaskiya kawai',
+  demoWord:'GWAJI: a shafin gaskiya za ka ji kalmar kaɗai. A nan ana kunna ayar gaba ɗaya.',
+  audioErr:'An kasa kunna sautin. Duba intanet ka sake gwadawa.',loadErr:'An kasa buɗe shafukan. Duba intanet ka sake buɗe shafin.',
+  legT:'Ma\'anar launukan tajwidi',legN:'Launuka daga Quran.com — malami ya tabbatar kafin amfani.',
+  cmpT:'Kwatanta muryarka da ta mai karatu',s1:'1. Saurari ayar',s2:'● 2. Naɗi muryarka',stop:'■ Tsaya',s3:'▶ 3. Kwatanta',
+  pick:'Zaɓi aya da farko — taɓa lambar aya a shafin.',recNow:'Ana naɗawa… karanta ayar yanzu.',recOk:'An naɗa. Danna Kwatanta.',noRec:'Ka naɗa muryarka tukuna.',
+  micErr:'Ba a samu makirufo ba. A shafin gaskiya zai yi aiki idan ka ba da izini.',dl:'⬇ Sauke sautin surar (MP3)',
+  rep:'Maimaitawa {a}/{b}',turn:'Lokacinka ne — karanta',gap:'Ba ni lokaci',warshAudio:'GWAJI: sautin Warsh ba ya cikin gwajin nan. A shafin gaskiya za a ji Sheikh Ibrahim Al-Dosary (Warsh).',warshMean:'Fassara (lambar Hafs {h})',white:'Bango fari',black:'Bango baƙi',loopOff:'Maimaita sura: A\'a',loopOn:'Maimaita sura: Ee',again:'Ana maimaita Suratu {s} — karo na {n}.',tapSur:'Ana karanta Suratu {s}, sannan za a ci gaba da surori masu biyo baya.',tapSurLoop:'Ana karanta Suratu {s}, kuma za a maimaita ta har ka danna Dakata.',endAll:'An kammala Juz 30 (har An-Nas). Ma sha Allah!',big:'Babban rubutu',exact:'Shafi kamar Mushaf',
+  src:'Shafuka: tsarin Mushafin Madina (layi 15). Tajwidi: Quran.com. Fassara: Sheikh Abubakar Mahmud Gumi. Sauti: EveryAyah.',
+  L:{m6:'Madd lāzim — 6',m4:'Madd wājib — 4/5',mj:'Madd jā\'iz — 2/4/6',m2:'Madd ṭabī\'ī — 2',q:'Qalqala',gn:'Ghunna',ik:'Ikhfā\'',iq:'Iqlāb',dg:'Idghām da ghunna',dn:'Idghām ba ghunna',dm:'Idghām mutajānisain',sl:'Ba a furtawa'}},
+ en:{tag:'Tap a word to hear it — your finger is the Qur\'an pen',tajweed:'Tajweed',mean:'Meaning',cmp:'Voice compare',reciter:'Reciter',repeat:'Repeat',listen:'Listen',
+  play:'▶ Listen',pause:'❚❚ Pause',page:'Page',ayah:'Ayah',sur:'Surah',
+  tip:'Tap a surah name (▶) to play the whole surah. Tap a word to hear that word. Tap an ayah number (circle) to hear the ayah and its meaning.',
+  demo:'DEMO · Juz 30 · word tap plays the whole ayah · voice recording: live site only',
+  demoWord:'DEMO: on the live site you hear just this word. Here the whole ayah plays.',
+  audioErr:'Could not play the sound. Check your internet and try again.',loadErr:'Could not load the pages. Check your internet and reopen.',
+  legT:'Tajweed colour meanings',legN:'Colours from Quran.com — have a teacher confirm before use.',
+  cmpT:'Compare your voice with the qari',s1:'1. Hear the ayah',s2:'● 2. Record yourself',stop:'■ Stop',s3:'▶ 3. Compare',
+  pick:'Choose an ayah first — tap an ayah number on the page.',recNow:'Recording… recite the ayah now.',recOk:'Recorded. Press Compare.',noRec:'Record your voice first.',
+  micErr:'No microphone here. It works on the live site once you allow it.',dl:'⬇ Download surah sound (MP3)',
+  rep:'Repeat {a}/{b}',turn:'Your turn — recite',gap:'Give me time',warshAudio:'DEMO: Warsh sound is not in this demo. The live site plays Sheikh Ibrahim Al-Dosary (Warsh).',warshMean:'Meaning (Hafs number {h})',white:'White page',black:'Black page',loopOff:'Repeat surah: No',loopOn:'Repeat surah: Yes',again:'Repeating Surah {s} — round {n}.',tapSur:'Playing Surah {s}, then continuing with the next surahs.',tapSurLoop:'Playing Surah {s} and repeating it until you press Pause.',endAll:'Juz 30 finished (to An-Nas). Ma sha Allah!',big:'Big text',exact:'Exact Mushaf page',
+  src:'Pages: Madinah Mushaf line layout (15 lines). Tajweed: Quran.com. Meaning: Sheikh Abubakar Mahmud Gumi (Hausa). Audio: EveryAyah.',
+  L:{m6:'Necessary madd — 6',m4:'Obligatory madd — 4/5',mj:'Permissible madd — 2/4/6',m2:'Natural madd — 2',q:'Qalqalah',gn:'Ghunnah',ik:'Ikhfa\'',iq:'Iqlab',dg:'Idgham with ghunnah',dn:'Idgham without ghunnah',dm:'Idgham (similar letters)',sl:'Not pronounced'}}
+};
+const LEG_COL={m6:'#9d0010',m4:'#e0201b',mj:'#ef7a00',m2:'#c98a00',q:'#1d78d1',gn:'#1e9b3a',ik:'#3aa864',iq:'#00897b',dg:'#2e7d32',dn:'#8a8a8a',dm:'#7b4bb7',sl:'#9b9b9b'};
+const $=id=>document.getElementById(id);
+const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const fill=(s,o)=>s.replace(/\{(\w)\}/g,(_,k)=>o[k]);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ===== 3. STATE + SAVED SETTINGS (this phone only) ===== */
+let D=null,AY=[],ayPage={};                       // AY = reading order [{s,a}] (a:0 = Bismillah)
+let st={pg:0,sel:null,lang:'ha',sp:1,r:1,gap:false,col:true,mean:true,rec:CONFIG.RECITERS[0][0],panel:'',big:innerWidth<600,bfs:30,dark:false,loop:false,riw:'hafs'};
+try{Object.assign(st,JSON.parse(localStorage.getItem(CONFIG.STORE)||'{}'))}catch(e){}
+if(!CONFIG.RECITERS.some(r=>r[0]===st.rec))st.rec=CONFIG.RECITERS[0][0];
+const save=()=>{try{localStorage.setItem(CONFIG.STORE,JSON.stringify(st))}catch(e){}};
+const L=()=>T[st.lang];
+let loops=0,playing=false,cur=-1,rep=1,phase='',timer=null,token=0,demoWordShown=false;
+
+/* ===== 4. DRAW ONE MUSHAF PAGE ===== */
+function wordHtml(s,a,p){
+ const parts=D.tj[s+':'+a][p-1]||[];
+ return parts.map(x=>typeof x==='string'?esc(x):`<i class="t-${x[1]}">${esc(x[0])}</i>`).join('');
+}
+/* ===== RIWAYA: Hafs (exact lines, tajweed) or Warsh (King Fahd Warsh text, flowing page) ===== */
+let RW=null;
+const isW=()=>st.riw!=='hafs';          // 'warsh' = Madinah Warsh font, 'kano' = same Warsh text in Rubutun Kano style
+/* Kano style: Ruwudu letters in black, vowels red, hamza yellow, wasl dots green (4 stacked layers) */
+const K_RED=new Set([0x64B,0x64C,0x64D,0x64E,0x64F,0x650,0x651,0x652,0x653,0x656,0x670]),K_YEL=new Set([0x654,0x655]);
+const K_GRN={0x6EC:'\u0652',0x6EA:'\u065C'},K_SUB={0x65E:'\u064B',0x6E6:'\u06E7'};
+const K_DROP=new Set([0x6D6,0x6D7,0x6D8,0x6D9,0x6DA,0x6DB,0x6DC,0x6DF,0x6E2,0x6E8,0x6E9]);
+function kanoT(t,lay){
+ let o='';
+ for(let ch of t.normalize('NFD')){
+  let c=ch.codePointAt(0);
+  if(K_SUB[c]){ch=K_SUB[c];c=ch.codePointAt(0)}
+  if(K_DROP.has(c))continue;
+  if(K_RED.has(c)){if(lay===0)o+=ch;continue}
+  if(K_YEL.has(c)){if(lay===1)o+=ch;continue}
+  if(K_GRN[c]){if(lay===2)o+=K_GRN[c];continue}
+  if(c===0x6E7&&lay!==0)continue;         // small yeh drawn with the red vowels
+  o+=ch;
+ }
+ return esc(o);
+}
+const kanoWord=t=>[0,1,2,3].map(i=>`<i class="k${i}"${i<3?' aria-hidden="true"':''}>${kanoT(t,i)}</i>`).join('');   // 4 copies stacked in one box per word
+function makeWarshPages(){
+ return D.warsh.pages.map(([p,list])=>{
+  const l=[];let run=null;
+  for(const[s,a]of list){
+   if(a===1){run=null;l.push(['h',s]);if(s!==1&&s!==9)l.push(['b'])}
+   if(!run){run=['w',[]];l.push(run)}
+   D.warsh.w[s+':'+a].forEach((_,i)=>run[1].push([s,a,i+1]));run[1].push([s,a,0]);
+  }
+  return{p,l};
+ });
+}
+function setRiw(){
+ if(isW()){
+  if(!D.wPages)D.wPages=makeWarshPages();
+  RW={pages:D.wPages,n:s=>D.warsh.n[s],bas:D.warsh.bas,word:(s,a,p)=>esc(D.warsh.w[s+':'+a][p-1]||''),bism:true};
+ }else RW={pages:D.pages,n:s=>D.sur[s].n,bas:D.bas,word:wordHtml,bism:true};
+ AY=[];ayPage={};
+ RW.pages.forEach((P,i)=>P.l.forEach(ln=>{if(ln[0]==='w')ln[1].forEach(it=>{if(it[0]!=='r'&&!((it[0]+':'+it[1]) in ayPage))ayPage[it[0]+':'+it[1]]=i})}));
+ Object.keys(D.sur).map(Number).sort((a,b)=>a-b).forEach(s=>{if(RW.bism&&s!==9)AY.push({s,a:0});for(let a=1;a<=RW.n(s);a++)AY.push({s,a})});
+ if(!(st.pg>=0&&st.pg<RW.pages.length))st.pg=0;
+ document.querySelectorAll('#riw button').forEach(b=>b.classList.toggle('on',b.dataset.r===st.riw));
+}
+function meaning(s,a){
+ if(!isW())return D.ha[s+':'+a]||'';
+ const m=D.warsh.map[s+':'+a];if(!m)return '';
+ return fill(L().warshMean,{h:m[0]+':'+m[1].join(', ')})+' — '+m[1].map(h=>D.ha[m[0]+':'+h]||'').join(' ');
+}
+function drawPage(){
+ const P=RW.pages[st.pg],l=L();
+ let h='';
+ for(const ln of P.l){
+  if(ln[0]==='h'){const su=D.sur[ln[1]];h+=`<div class="sh" role="button" tabindex="0" data-s="${ln[1]}"><span>سُورَةُ ${esc(su.ar)}</span><span class="pl">▶</span></div>`}
+  else if(ln[0]==='b')h+=st.riw==='kano'?`<div class="bs kano">${RW.bas.split(' ').map(t=>`<span class="kw">${kanoWord(t)}</span>`).join(' ')}</div>`:`<div class="bs" data-k="${ln[1]||''}">${esc(RW.bas)}</div>`;
+  else if(st.riw==='kano')h+='<div class="ln kano">'+ln[1].map(it=>{
+   const[s,a,p]=it;
+   return p?`<span class="w kw" tabindex="0" data-s="${s}" data-a="${a}" data-p="${p}">${kanoWord(D.warsh.w[s+':'+a][p-1]||'')}</span>`
+           :`<span class="e mk" tabindex="0" data-s="${s}" data-a="${a}" title="${a}">${AR(a)}</span>`;
+  }).join(' ')+'</div>';
+  else h+='<div class="ln">'+ln[1].map(it=>{
+   if(it[0]==='r')return '<span class="r">۞</span>';
+   const[s,a,p]=it;
+   return p?`<span class="w" tabindex="0" data-s="${s}" data-a="${a}" data-p="${p}">${RW.word(s,a,p)}</span>`
+           :`<span class="e" tabindex="0" data-s="${s}" data-a="${a}">${isW()?'':'۝'}${AR(a)}</span>`;
+  }).join(' ')+'</div>';
+ }
+ $('pg').innerHTML=h;
+ $('pg').classList.toggle('plain',!st.col||isW());$('pg').classList.toggle('warsh',st.riw==='warsh');$('pg').classList.toggle('kanop',st.riw==='kano');$('pg').classList.toggle('big',st.big||isW());$('pg').style.setProperty('--bfs',st.bfs+'px');
+ $('pgNo').textContent=`${l.page} ${P.p}`;
+ const ss=[...new Set(P.l.filter(x=>x[0]==='w').flatMap(x=>x[1].filter(i=>i[0]!=='r').map(i=>i[0])))];
+ $('pgSur').textContent='Juz 30 · '+ss.map(s=>D.sur[s].tr).join(' · ');
+ $('selS').value=String(ss[0]);
+ mark();fit();
+}
+/* fit every line to the page width, like the printed Mushaf */
+function fit(){
+ const box=$('pg');if(st.big||isW())return;const W=box.clientWidth,base=Math.max(18,Math.min(34,W/13.2));
+ box.style.setProperty('--fs',base+'px');
+ box.querySelectorAll('.ln').forEach(ln=>{
+  ln.className='ln';ln.style.fontSize=base+'px';
+  const kids=[...ln.children],need=kids.reduce((t,k)=>t+k.offsetWidth,0)+base*.18*(kids.length-1);
+  if(need>W)ln.style.fontSize=(base*W/need*.985)+'px';
+  ln.classList.add(need>W*.72?'j':'c');
+ });
+}
+function mark(){
+ const it=AY[cur],sel=st.sel;
+ document.querySelectorAll('.sh').forEach(e=>e.classList.toggle('on',!!(playing&&it&&it.s===+e.dataset.s)));
+ document.querySelectorAll('.w,.e').forEach(e=>{
+  const s=+e.dataset.s,a=+e.dataset.a;
+  e.classList.toggle('play',!!(playing&&it&&it.s===s&&it.a===a));
+  e.classList.toggle('sel',!!(sel&&sel.s===s&&sel.a===a&&!(playing&&it&&it.s===s&&it.a===a)));
+ });
+ follow();tipShow();
+}
+/* Auto-follow: keep the ayah being recited in view (between the tools bar and the player).
+   Pauses for 4 s after the user scrolls by hand, so we never fight their finger. */
+let lastFollow='',userScrollT=0;
+['touchmove','wheel'].forEach(ev=>window.addEventListener(ev,()=>{userScrollT=Date.now()},{passive:true}));
+function follow(){
+ const it=AY[cur];if(!playing||!it)return;
+ const k=it.s+':'+it.a;if(k===lastFollow)return;
+ if(Date.now()-userScrollT<4000)return;
+ const el=document.querySelector('#pg .play');if(!el)return;
+ lastFollow=k;
+ const r=el.getBoundingClientRect(),
+       top=(document.querySelector('.tools')||{getBoundingClientRect:()=>({bottom:0})}).getBoundingClientRect().bottom,
+       bot=(document.querySelector('.player')||{getBoundingClientRect:()=>({top:innerHeight})}).getBoundingClientRect().top;
+ if(r.top<top+10||r.bottom>bot-10)window.scrollBy({top:r.top-(top+(bot-top)*0.3),behavior:'smooth'});
+}
+function info(){
+ const l=L(),sel=st.sel;
+ if(!sel){$('info').innerHTML=`<span>${esc(l.tip)}</span>`;return}
+ const su=D.sur[sel.s];
+ $('info').innerHTML=`<b>${esc(su.tr)} · ${l.ayah} ${sel.a}/${RW.n(sel.s)}${isW()?' · Warsh':''}</b>`+
+  (st.mean?`<div class="ha" lang="ha"></div>`:'')+
+  `<div style="margin-top:8px"><a class="dl" target="_blank" rel="noopener" href="${CONFIG.DOWNLOAD_PAGE.replace('{s}',sel.s)}">${esc(l.dl)}</a></div>`;
+ if(st.mean)$('info').querySelector('.ha').textContent=meaning(sel.s,sel.a);
+ tipShow();
+}
+/* ===== MEANING POP-UP: Hausa meaning shown right under the ayah being read ===== */
+let tipClosed='';
+function tipShow(){
+ const t=$('tip');if(!t||!D)return;
+ const it=playing?(AY[cur]&&AY[cur].a?AY[cur]:null):st.sel;     // while playing: the ayah being recited; else the tapped ayah
+ const k=it?it.s+':'+it.a:'';
+ if(!st.mean||!it||k===tipClosed){t.hidden=true;return}
+ const el=document.querySelector('#pg .e[data-s="'+it.s+'"][data-a="'+it.a+'"]');   // the ayah-end circle on this page
+ const txt=el?meaning(it.s,it.a):'';
+ if(!txt){t.hidden=true;return}
+ if(t.dataset.k!==k){t.dataset.k=k;t.querySelector('b').textContent=D.sur[it.s].tr+' · '+L().ayah+' '+it.a;t.querySelector('p').textContent=txt;t.querySelector('p').scrollTop=0}
+ t.hidden=false;
+ const m=$('mushaf').getBoundingClientRect(),r=el.getBoundingClientRect(),lr=(el.closest('.ln')||el).getBoundingClientRect();
+ t.style.top=(lr.bottom-m.top+6)+'px';                            // just below the line where the ayah ends
+ t.style.setProperty('--ax',Math.min(Math.max(r.left+r.width/2-m.left-8,22),m.width-40)+'px');   // arrow points at the ayah number
+}
+$('tipX').onclick=()=>{tipClosed=$('tip').dataset.k||'';$('tip').hidden=true};
+
+
+/* ===== 5. PEN BUTTONS, SPEED STRIP, PANELS ===== */
+function pens(){
+ const l=L(),B=[['tj','🎨',l.tajweed,st.panel==='tj'],['mean','📖',l.mean,st.mean],['cmp','🎙',l.cmp,st.panel==='cmp'],
+  ['rec','🕌',l.reciter+': '+(isW()?'Al-Dosary':CONFIG.RECITERS.find(r=>r[0]===st.rec)[1]),false],['rep','🔁',`${l.repeat} ×${st.r}`,st.r>1],['loop','📜',st.loop?l.loopOn:l.loopOff,st.loop],['gap','⏸',l.gap,st.gap],['col','🖍',l.tajweed+' '+(st.col?'ON':'OFF'),st.col],['big','🔍',st.big?l.big:l.exact,st.big]];
+ $('pens').innerHTML=B.map(([k,ic,t,on])=>`<button class="pen ${on?'on':''}" data-k="${k}"><i>${ic}</i>${esc(t)}</button>`).join('');
+}
+function speedBar(){$('speed').innerHTML=CONFIG.SPEEDS.map(([t,v,c])=>`<button class="${c} ${v===st.sp?'on':''}" data-v="${v}" aria-label="Speed ${v}">${t}</button>`).join('')}
+function panel(){
+ const l=L();let h='';
+ if(st.panel==='tj')h=`<div class="panel"><h3>${esc(l.legT)}</h3><div class="leg">${Object.keys(LEG_COL).map(k=>`<span><i style="background:${LEG_COL[k]}"></i>${esc(l.L[k])}</span>`).join('')}</div><div style="font-size:13px;color:var(--mute);margin-top:8px">${esc(l.legN)}</div></div>`;
+ if(st.panel==='cmp')h=`<div class="panel"><h3>${esc(l.cmpT)}</h3><div class="row"><button id="c1">${esc(l.s1)}</button><button id="c2" class="${recording?'rec':''}">${esc(recording?l.stop:l.s2)}</button><button id="c3">${esc(l.s3)}</button></div></div>`;
+ $('panel').innerHTML=h;
+}
+function words(){
+ const l=L();document.documentElement.lang=st.lang;
+ $('tTag').textContent=l.tag;$('lang').textContent=st.lang==='ha'?'EN':'HA';$('tSrc').textContent=l.src;
+ $('demo').hidden=!CONFIG.DEMO_MODE;$('demo').textContent=l.demo;
+ if(CONFIG.DEMO_MODE){const dt=document.createElement('div');dt.className='dtools';
+  [['▶ Splash',()=>showSponsor()],['⏭ After 15 Jan 2027',()=>{showSponsor(new Date('2027-01-16'));note('Test: campaign ended — splash and footer hidden.')}],['🖼 Broken photo',()=>{const o=CONFIG.SPONSOR.img;CONFIG.SPONSOR.img='img/missing.jpg';showSponsor();CONFIG.SPONSOR.img=o}]]
+  .forEach(([t,f])=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;dt.append(b)});$('demo').append(dt)}
+ if(sponsorActive()){const S=CONFIG.SPONSOR;$('sponsFoot').textContent=(st.lang==='en'?'Presented by ':'Tare da gudummawar ')+S.name+(S.courtesy&&S.courtesy[st.lang]?' · '+S.courtesy[st.lang]:'');$('sponsFoot').hidden=false}
+ $('selS').innerHTML=Object.keys(D?D.sur:{}).map(s=>`<option value="${s}">${s}. ${esc(D.sur[s].tr)} — ${esc(D.sur[s].ar)}</option>`).join('');
+ pens();speedBar();panel();status();tools();
+}
+/* A− / A+ and the white/black page switch: always at the top while scrolling */
+function tools(){
+ const l=L();$('fzv').textContent=st.big?st.bfs:'▢';
+ $('dark').setAttribute('aria-checked',st.dark);$('tDark').textContent=st.dark?'🌙':'☀️';$('dark').title=$('dark').ariaLabel=st.dark?l.black:l.white;
+ $('mushaf').classList.toggle('dark',st.dark);
+}
+function size(d){
+ if(!st.big){st.big=true;st.bfs=d>0?30:24}             // leaving the exact page: start from a readable size
+ else st.bfs=Math.max(20,Math.min(52,st.bfs+d));
+ save();pens();tools();drawPage();
+}
+function note(t,err){$('note').innerHTML=t?`<div class="msg ${err?'err':''}"></div>`:'';if(t)$('note').firstChild.textContent=t}
+function status(){
+ const l=L();$('play').textContent=playing?l.pause:l.play;
+ const it=AY[cur];
+ $('st').innerHTML=phase==='turn'?`<b style="color:var(--gold)">${esc(l.turn)}</b>`:
+  (playing&&it?`${esc(D.sur[it.s].tr)} · ${it.a?l.ayah+' '+it.a:'Bismillah'} · ${fill(l.rep,{a:rep,b:it.a?st.r:1})}`:'');
+}
+
+/* ===== 6. AUDIO: word, ayah, continuous listen-and-repeat ===== */
+const audio=$('audio'),mine=$('mine');
+const SILENT='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=';
+const blobs=new Map();
+const code=(s,a)=>String(s).padStart(3,'0')+String(a).padStart(3,'0');
+
+/* ===== SPONSOR SPLASH (Campaign Edition) ===== */
+function sponsorActive(today){const S=CONFIG.SPONSOR;if(!S||!S.on)return false;
+ const end=new Date(S.until+'T23:59:59');if(isNaN(end))return false;return (today||new Date())<=end}
+function showSponsor(today){
+ const S=CONFIG.SPONSOR,d=$('splash'),lg=st.lang==='en'?'en':'ha',ft=$('sponsFoot');
+ if(!sponsorActive(today)){d.hidden=true;ft.hidden=true;return}
+ ft.textContent=(lg==='en'?'Presented by ':'Tare da gudummawar ')+S.name+(S.courtesy&&S.courtesy[lg]?' · '+S.courtesy[lg]:'');ft.hidden=false;
+ const co=d.querySelector('.cour'),ct=S.courtesy&&S.courtesy[lg]||'';co.textContent=ct;co.hidden=!ct;
+ const im=d.querySelector('img.ph');im.hidden=false;im.onerror=()=>{im.hidden=true};im.src=S.img;
+ $('splPre').textContent=S.pre[lg];d.querySelector('h2').textContent=S.name;
+ d.querySelector('.role').textContent=S.role[lg];d.querySelector('p').textContent=S.msg[lg];
+ const wh=d.querySelector('.who');wh.replaceChildren(...(S.for?S.for[lg]:[]).map(t=>{const e=document.createElement('span');e.textContent=t;return e}));
+ const bar=d.querySelector('.bar i');bar.style.animation='none';void bar.offsetWidth;bar.style.animation='';
+ d.style.setProperty('--t',(S.secs||3)+'s');d.hidden=false;
+ clearTimeout(showSponsor.t);showSponsor.t=setTimeout(()=>d.hidden=true,(S.secs||3)*1000);
+}
+$('splX').onclick=()=>{$('splash').hidden=true};
+function blobSrc(u){return fetch(u).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.blob()}).then(b=>URL.createObjectURL(b))}
+function ayahSrc(s,a){
+ if(isW()){
+  // Warsh recordings are filed by Hafs ayah numbers: a Warsh ayah may cover one or two Hafs files
+  const hs=a===0?[0]:D.warsh.map[s+':'+a][1];
+  if(!CONFIG.LOCAL_AUDIO){
+   const urls=hs.map(h=>CONFIG.WARSH_BASE+(h===0?'001001':code(s,h))+'.mp3');
+   return Promise.resolve({src:urls[0],rest:urls.slice(1)});
+  }
+  const u=CONFIG.DEMO_AUDIO+'w/'+(a===0?'bas':String(s).padStart(3,'0'))+'.mp3',c=D.warsh.cue[s];
+  const got=blobs.has(u)?Promise.resolve(blobs.get(u)):blobSrc(u).then(x=>{blobs.set(u,x);return x});
+  return got.then(src=>a===0?{src}:{src,t0:c[hs[0]-1][0],t1:c[hs[hs.length-1]-1][1]});
+ }
+ if(!CONFIG.LOCAL_AUDIO)return Promise.resolve({src:CONFIG.AYAH_BASE+st.rec+'/'+(a===0?'001001':code(s,a))+'.mp3'});
+ const u=CONFIG.DEMO_AUDIO+(a===0?'bas':String(s).padStart(3,'0'))+'.mp3';
+ const cue=a===0?null:D.cue[s][a-1];               // [start,end] seconds inside the surah file
+ const got=blobs.has(u)?Promise.resolve(blobs.get(u)):blobSrc(u).then(x=>{blobs.set(u,x);return x});
+ return got.then(src=>({src,t0:cue?cue[0]:0,t1:cue?cue[1]:0}));
+}
+function wordSrc(s,a,p){return Promise.resolve({src:CONFIG.WORD_BASE+String(s).padStart(3,'0')+'_'+String(a).padStart(3,'0')+'_'+String(p).padStart(3,'0')+'.mp3'})}
+function unlock(){if(!audio.src||audio.paused&&!audio.currentTime){const s=audio.src;audio.src=SILENT;audio.play().catch(()=>{})}}
+function stopAll(){token++;stopAt=0;endCb=null;clearTimeout(timer);audio.pause();phase=''}
+let stopAt=0,endCb=null;
+function finish(my,ms){if(my!==token)return;stopAt=0;const cb=endCb;endCb=null;cb&&cb(ms)}
+audio.addEventListener('timeupdate',()=>{if(stopAt&&audio.currentTime>=stopAt){audio.pause();finish(token,(stopAt-(audio._t0||0))*1000/st.sp)}});
+function playSrc(p,onEnd){
+ const my=++token;stopAt=0;
+ p.then(x=>{if(my!==token)return;
+  if(x.rest&&x.rest.length){const more=x.rest,cb=onEnd;onEnd=()=>playSrc(Promise.resolve({src:more[0],rest:more.slice(1)}),cb)}
+  endCb=onEnd||null;audio.onended=()=>finish(my,((audio.duration||3)-(audio._t0||0))*1000/st.sp);
+  const go=()=>{audio._t0=x.t0||0;if(x.t1){audio.currentTime=x.t0;stopAt=x.t1}audio.playbackRate=st.sp;return audio.play()};
+  if(audio.src===x.src&&audio.readyState>=1)return go();
+  audio.src=x.src;audio.defaultPlaybackRate=st.sp;
+  return new Promise((ok,bad)=>{audio.onloadedmetadata=()=>{audio.onloadedmetadata=null;go().then(ok,bad)};audio.onerror=()=>bad(audio.error||new Error('load'))});
+ })
+  .catch(err=>{if(my===token){console.error('audio',err);playing=false;note(err&&err.warsh?L().warshAudio:L().audioErr,!(err&&err.warsh));status();mark()}});
+}
+/* tap a word */
+function tapWord(s,a,p,el){
+ playing=false;stopAll();note('');
+ document.querySelectorAll('.w.tap').forEach(x=>x.classList.remove('tap'));el.classList.add('tap');
+ setTimeout(()=>el.classList.remove('tap'),1600);
+ if(CONFIG.LOCAL_AUDIO){if(CONFIG.DEMO_MODE&&!demoWordShown){note(L().demoWord);demoWordShown=true}playSrc(ayahSrc(s,a))}   // local files have no word-by-word audio: play the ayah
+ else playSrc(isW()?ayahSrc(s,a):wordSrc(s,a,p));   // no word-by-word Warsh audio yet: play the ayah
+ status();
+}
+/* tap an ayah number: select it, show meaning, play it with repeats */
+function tapAyah(s,a){
+ st.sel={s,a};save();note('');info();
+ const i=AY.findIndex(x=>x.s===s&&x.a===a);
+ playing=true;cur=i;rep=1;playCur(true);
+}
+function playCur(single){
+ const it=AY[cur];if(!it){playing=false;status();return}
+ phase='';status();mark();
+ playSrc(ayahSrc(it.s,it.a),ms=>{
+  const R=it.a?st.r:1;
+  const next=()=>{phase='';if(rep<R){rep++;playCur(single);return}
+   rep=1;if(single&&it.a){playing=false;status();mark();return}
+   advance()};
+  if(st.gap&&it.a){phase='turn';status();timer=setTimeout(next,Math.min(ms*1.2,30000))}else next();
+ });
+}
+function advance(){
+ const was=AY[cur];cur++;
+ if(cur>=AY.length){playing=false;note(L().endAll);status();mark();return}
+ if(st.loop&&AY[cur].s!==was.s){cur=surStart(was.s);loops++;note(fill(L().again,{s:D.sur[was.s].tr,n:loops+1}))}   // surah repeat: back to its top
+ const it=AY[cur];
+ if(it.a){st.sel={s:it.s,a:it.a};info()}
+ const pg=ayPage[it.s+':'+(it.a||1)];
+ if(pg!==st.pg){st.pg=pg;drawPage()}
+ save();playCur(false);
+}
+
+/* ===== 7. VOICE COMPARISON (needs microphone: live site) ===== */
+let recorder=null,recording=false,myUrl=null,chunks=[];
+async function startRec(){
+ const l=L();
+ if(!st.sel){note(l.pick);return}
+ try{
+  const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+  chunks=[];recorder=new MediaRecorder(stream);
+  recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  recorder.onstop=()=>{stream.getTracks().forEach(t=>t.stop());if(myUrl)URL.revokeObjectURL(myUrl);myUrl=URL.createObjectURL(new Blob(chunks,{type:recorder.mimeType||'audio/webm'}));recording=false;panel();note(l.recOk)};
+  recorder.start();recording=true;panel();note(l.recNow);
+ }catch(err){console.error('mic',err);recording=false;panel();note(l.micErr,true)}
+}
+function compare(){
+ const l=L();if(!st.sel){note(l.pick);return}if(!myUrl){note(l.noRec);return}
+ playing=false;stopAll();
+ playSrc(ayahSrc(st.sel.s,st.sel.a),()=>{mine.src=myUrl;mine.play().catch(e=>console.error('mine',e))});
+}
+
+/* ===== 8. EVENTS ===== */
+$('pg').addEventListener('click',e=>{
+ const w=e.target.closest('.w'),en=e.target.closest('.e'),sh=e.target.closest('.sh');
+ if(sh){unlock();tapSurah(+sh.dataset.s);return}
+ if(w){unlock();tapWord(+w.dataset.s,+w.dataset.a,+w.dataset.p,w)}
+ else if(en){unlock();tapAyah(+en.dataset.s,+en.dataset.a)}
+});
+$('pg').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.click()});
+$('pens').addEventListener('click',e=>{
+ const b=e.target.closest('.pen');if(!b)return;const k=b.dataset.k;
+ if(k==='tj'||k==='cmp')st.panel=st.panel===k?'':k;
+ if(k==='mean'){st.mean=!st.mean;info()}
+ if(k==='rec'){const i=CONFIG.LOCAL_AUDIO?0:(CONFIG.RECITERS.findIndex(r=>r[0]===st.rec)+1)%CONFIG.RECITERS.length;st.rec=CONFIG.RECITERS[i][0]}
+ if(k==='rep')st.r=st.r===1?3:st.r===3?5:1;
+ if(k==='gap')st.gap=!st.gap;
+ if(k==='loop')st.loop=!st.loop;
+ if(k==='col'){st.col=!st.col;$('pg').classList.toggle('plain',!st.col)}
+ if(k==='big'){st.big=!st.big;drawPage();tools()}
+ save();pens();panel();status();
+});
+$('panel').addEventListener('click',e=>{
+ if(e.target.id==='c1'){if(!st.sel){note(L().pick);return}unlock();playing=false;stopAll();playSrc(ayahSrc(st.sel.s,st.sel.a))}
+ if(e.target.id==='c2'){if(recording&&recorder)recorder.stop();else startRec()}
+ if(e.target.id==='c3'){unlock();compare()}
+});
+$('speed').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.sp=+b.dataset.v;audio.playbackRate=st.sp;save();speedBar()});
+$('play').onclick=()=>{
+ note('');
+ if(playing){playing=false;stopAll();status();mark();return}
+ unlock();
+ const sel=st.sel&&ayPage[st.sel.s+':'+st.sel.a]===st.pg?st.sel:firstOnPage();   // start on the page being viewed
+ cur=AY.findIndex(x=>x.s===sel.s&&x.a===sel.a);
+ if(sel.a===1&&cur>0&&AY[cur-1].a===0)cur--;    // start a surah with Bismillah
+ playing=true;rep=1;playCur(false);
+};
+$('nextA').onclick=()=>step(1);$('prevA').onclick=()=>step(-1);
+function step(d){
+ const base=st.sel||firstOnPage();let i=AY.findIndex(x=>x.s===base.s&&x.a===base.a)+d;
+ while(AY[i]&&AY[i].a===0)i+=d;
+ if(!AY[i])return;
+ const it=AY[i];st.sel={s:it.s,a:it.a};const pg=ayPage[it.s+':'+it.a];if(pg!==st.pg){st.pg=pg;drawPage()}
+ info();mark();save();
+ if(playing){cur=i;rep=1;playCur(false)}
+}
+function surStart(x){const i=AY.findIndex(y=>y.s===x&&y.a===0);return i>=0?i:AY.findIndex(y=>y.s===x&&y.a===1)}
+function tapSurah(x){st.sel={s:x,a:1};save();info();loops=0;playing=true;rep=1;cur=surStart(x);note(fill(st.loop?L().tapSurLoop:L().tapSur,{s:D.sur[x].tr}));playCur(false)}
+function firstOnPage(){const ln=RW.pages[st.pg].l.find(x=>x[0]==='w');const it=ln[1].find(i=>i[0]!=='r');return{s:it[0],a:it[1]}}
+function goPage(n){if(n<0||n>=RW.pages.length)return;st.pg=n;save();drawPage();window.scrollTo({top:$('mushaf').offsetTop-8})}
+$('fzPlus').onclick=()=>size(2);$('fzMinus').onclick=()=>size(-2);
+$('riw').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.r===st.riw)return;playing=false;stopAll();st.riw=b.dataset.r;st.sel=null;note('');setRiw();save();drawPage();info();pens();status()};
+$('dark').onclick=()=>{st.dark=!st.dark;save();tools()};
+$('nextP').onclick=()=>goPage(st.pg+1);$('prevP').onclick=()=>goPage(st.pg-1);
+$('selS').onchange=e=>{const v=+e.target.value;st.sel={s:v,a:1};goPage(ayPage[v+':1']);info();mark()};
+$('lang').onclick=()=>{st.lang=st.lang==='ha'?'en':'ha';save();words();drawPage();info()};
+let x0=null;
+$('mushaf').addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+$('mushaf').addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>70)goPage(st.pg+(dx>0?1:-1))});
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{fit();tipShow()},150)});
+
+/* ===== 9. START ===== */
+blobSrc(CONFIG.APP_ICON).then(src=>{const i=new Image();i.alt='Digital Quranic Finger';i.src=src;$('logo1').textContent='';$('logo1').appendChild(i)}).catch(e=>console.error('logo',e));
+blobSrc(CONFIG.LOGO_FULL).then(src=>{$('logo2').src=src;$('logo2').hidden=false}).catch(e=>console.error('logo',e));
+words();
+showSponsor();
+fetch(CONFIG.DATA_URL).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(d=>{
+ D=d;
+ setRiw();
+ words();
+ (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{drawPage();info()});
+}).catch(err=>{console.error('load',err);note(L().loadErr,true)});
+}
+/* ===== 10. INSTALL + OFFLINE (service worker) ===== */
+if('serviceWorker' in navigator&&location.protocol==='https:'){
+ addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(e=>console.error('sw',e)));
+}
+</script>
+</body>
+</html>
