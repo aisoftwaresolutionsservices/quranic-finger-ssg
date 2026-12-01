@@ -118,6 +118,10 @@ body.rscroll .mushaf>.top{display:none}
 .bx{min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
 .bmn{color:var(--mute);font-size:14px;padding:6px 2px}
 #cg{position:fixed;left:12px;right:12px;bottom:calc(66px + env(safe-area-inset-bottom));z-index:6;max-width:520px;margin:0 auto;min-height:48px;border-radius:24px;border:2px solid #c8960c;background:#f0c040;color:#2a1a00;font:700 15px "Noto Sans",system-ui,sans-serif;box-shadow:0 6px 18px #0004;padding:0 16px}
+.pg.aym .ay{padding:4px 0 10px;border-bottom:1px dotted #e3d6b0}
+.pg.aym .ayt{text-align:center;font-size:var(--bfs);line-height:2.15;word-spacing:.12em}
+.pg.aym .ayh{direction:ltr;text-align:left;font:16px/1.6 "Noto Sans",system-ui,sans-serif;color:#3b3427;background:#f6efd9;border-inline-start:4px solid var(--gold);border-radius:8px;padding:6px 10px;margin:2px 4px 0}
+.mushaf.dark .pg.aym .ayh{background:#1e1b12;color:#efe6cf}.mushaf.dark .pg.aym .ay{border-bottom-color:#3a3526}
 .info{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15.5px}
 .info b{color:var(--pur)}.info .ha{margin-top:6px;font-size:17px;line-height:1.6}
 .msg{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:14.5px}
@@ -354,7 +358,7 @@ const scrollMode=()=>isRead()&&st.rview!=='page';      // Reading + long scroll
 const juzOf=P=>isW()?30:JUZ.filter(x=>x<=P.p).length;
 const pageSur=P=>[...new Set(P.l.filter(x=>x[0]==='w').flatMap(x=>x[1].filter(i=>i[0]!=='r').map(i=>i[0])))];
 function pageLabel(i,long){const P=RW.pages[i];if(!P)return '';return L().page+' '+P.p+(long?' · '+pageSur(P).map(s=>D.sur[s].tr).join(' · '):'')+' · Juz '+juzOf(P)}
-function pgClasses(){const g=$('pg');g.classList.toggle('plain',!st.col||isW());g.classList.toggle('warsh',st.riw==='warsh');g.classList.toggle('kanop',st.riw==='kano');g.classList.toggle('big',st.big||isW());g.style.setProperty('--bfs',st.bfs+'px')}
+function pgClasses(){const g=$('pg');g.classList.toggle('plain',!st.col||isW());g.classList.toggle('warsh',st.riw==='warsh');g.classList.toggle('kanop',st.riw==='kano');g.classList.toggle('big',st.big||isW());g.style.setProperty('--bfs',st.bfs+'px');g.classList.toggle('aym',ayahMode())}
 let R0=0,R1=-1;                                        // first/last page currently drawn in the scroll view
 const blockHtml=i=>`<div class="rp" data-i="${i}"><div class="psep">${esc(pageLabel(i,true))}</div>${pageHtml(i)}</div>`;
 function drawScroll(c){                                // draw a few pages around page c, then scroll to c
@@ -436,24 +440,43 @@ function drawPage(){
  $('selS').value=String(ss[0]);
  mark();fit();updateRead();
 }
+/* one word, ayah number or ۞ sign, drawn for the current riwaya */
+function itemHtml(it){
+ if(it[0]==='r')return '<span class="r">۞</span>';
+ const[s,a,p]=it;
+ if(st.riw==='kano')return p?`<span class="w kw" tabindex="0" data-s="${s}" data-a="${a}" data-p="${p}">${kanoWord(D.warsh.w[s+':'+a][p-1]||'')}</span>`
+                            :`<span class="e mk" tabindex="0" data-s="${s}" data-a="${a}" title="${a}">${AR(a)}</span>`;
+ return p?`<span class="w" tabindex="0" data-s="${s}" data-a="${a}" data-p="${p}">${RW.word(s,a,p)}</span>`
+         :`<span class="e" tabindex="0" data-s="${s}" data-a="${a}">${isW()?'':'۝'}${AR(a)}</span>`;
+}
+function headHtml(ln){
+ if(ln[0]==='h'){const su=D.sur[ln[1]];return `<div class="sh" role="button" tabindex="0" data-s="${ln[1]}"><span>سُورَةُ ${esc(su.ar)}</span><span class="pl">▶</span></div>`}
+ return st.riw==='kano'?`<div class="bs kano">${RW.bas.split(' ').map(t=>`<span class="kw">${kanoWord(t)}</span>`).join(' ')}</div>`:`<div class="bs" data-k="${ln[1]||''}">${esc(RW.bas)}</div>`;
+}
+const ayahMode=()=>isRead()&&st.mean;                 // Reading + Fassara ON: each ayah with its Hausa meaning under it
 function pageHtml(i){
  const P=RW.pages[i];
+ if(ayahMode())return ayahPageHtml(P);
  let h='';
  for(const ln of P.l){
-  if(ln[0]==='h'){const su=D.sur[ln[1]];h+=`<div class="sh" role="button" tabindex="0" data-s="${ln[1]}"><span>سُورَةُ ${esc(su.ar)}</span><span class="pl">▶</span></div>`}
-  else if(ln[0]==='b')h+=st.riw==='kano'?`<div class="bs kano">${RW.bas.split(' ').map(t=>`<span class="kw">${kanoWord(t)}</span>`).join(' ')}</div>`:`<div class="bs" data-k="${ln[1]||''}">${esc(RW.bas)}</div>`;
-  else if(st.riw==='kano')h+='<div class="ln kano">'+ln[1].map(it=>{
-   const[s,a,p]=it;
-   return p?`<span class="w kw" tabindex="0" data-s="${s}" data-a="${a}" data-p="${p}">${kanoWord(D.warsh.w[s+':'+a][p-1]||'')}</span>`
-           :`<span class="e mk" tabindex="0" data-s="${s}" data-a="${a}" title="${a}">${AR(a)}</span>`;
-  }).join(' ')+'</div>';
-  else h+='<div class="ln">'+ln[1].map(it=>{
-   if(it[0]==='r')return '<span class="r">۞</span>';
-   const[s,a,p]=it;
-   return p?`<span class="w" tabindex="0" data-s="${s}" data-a="${a}" data-p="${p}">${RW.word(s,a,p)}</span>`
-           :`<span class="e" tabindex="0" data-s="${s}" data-a="${a}">${isW()?'':'۝'}${AR(a)}</span>`;
-  }).join(' ')+'</div>';
+  if(ln[0]!=='w'){h+=headHtml(ln);continue}
+  h+='<div class="ln'+(st.riw==='kano'?' kano':'')+'">'+ln[1].map(itemHtml).join(' ')+'</div>';
  }
+ return h;
+}
+/* ayah-by-ayah page: Arabic of the ayah, then its meaning. An ayah that continues onto the next page
+   shows its meaning on the page where it ends. */
+function ayahPageHtml(P){
+ let h='',open=[];
+ const flush=end=>{if(!open.length)return;const last=open[open.length-1];
+  h+='<div class="ay"><div class="ayt'+(st.riw==='kano'?' kano':'')+'">'+open.map(itemHtml).join(' ')+'</div>';
+  if(end){const t=meaning(last[0],last[1]);if(t)h+=`<div class="ayh" lang="ha">${esc(t)}</div>`}
+  h+='</div>';open=[]};
+ for(const ln of P.l){
+  if(ln[0]!=='w'){flush(false);h+=headHtml(ln);continue}
+  for(const it of ln[1]){open.push(it);if(it[0]!=='r'&&it[2]===0)flush(true)}
+ }
+ flush(false);
  return h;
 }
 /* fit every line to the page width, like the printed Mushaf */
@@ -508,7 +531,7 @@ function tipShow(){
  const t=$('tip');if(!t||!D)return;
  const it=playing?(AY[cur]&&AY[cur].a?AY[cur]:null):st.sel;     // while playing: the ayah being recited; else the tapped ayah
  const k=it?it.s+':'+it.a:'';
- if(!st.mean||!it||k===tipClosed){t.hidden=true;return}
+ if(!st.mean||ayahMode()||!it||k===tipClosed){t.hidden=true;return}
  const el=document.querySelector('#pg .e[data-s="'+it.s+'"][data-a="'+it.a+'"]');   // the ayah-end circle on this page
  const txt=el?meaning(it.s,it.a):'';
  if(!txt){t.hidden=true;return}
@@ -699,7 +722,7 @@ $('pg').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.click()});
 $('pens').addEventListener('click',e=>{
  const b=e.target.closest('.pen');if(!b)return;const k=b.dataset.k;
  if(k==='tj'||k==='cmp')st.panel=st.panel===k?'':k;
- if(k==='mean'){st.mean=!st.mean;info()}
+ if(k==='mean'){st.mean=!st.mean;info();if(isRead())drawPage()}
  if(k==='rec'){const i=(CONFIG.RECITERS.findIndex(r=>r[0]===st.rec)+1)%CONFIG.RECITERS.length;st.rec=CONFIG.RECITERS[i][0]}
  if(k==='rep')st.r=st.r===1?3:st.r===3?5:1;
  if(k==='gap')st.gap=!st.gap;
@@ -747,8 +770,16 @@ $('nextP').onclick=()=>goPage(st.pg+1);$('prevP').onclick=()=>goPage(st.pg-1);
 $('selS').onchange=e=>{const v=+e.target.value;st.sel={s:v,a:1};goPage(ayPage[v+':1']);info();mark()};
 $('lang').onclick=()=>{st.lang=st.lang==='ha'?'en':'ha';save();words();drawPage();info()};
 let x0=null;
-$('mushaf').addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
-$('mushaf').addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(scrollMode())return;if(Math.abs(dx)>70)goPage(st.pg+(dx>0?1:-1))});
+let y0=0,x1=0,y1=0;
+$('mushaf').addEventListener('touchstart',e=>{const t=e.touches[0];x0=x1=t.clientX;y0=y1=t.clientY},{passive:true});
+$('mushaf').addEventListener('touchmove',e=>{const t=e.touches[0];x1=t.clientX;y1=t.clientY},{passive:true});
+function swipeEnd(){                                  // a mostly-sideways swipe of 60px or more turns the page
+ if(x0===null)return;const dx=x1-x0,dy=y1-y0;x0=null;
+ if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.5)return;
+ goPage(st.pg+(dx>0?1:-1));
+}
+$('mushaf').addEventListener('touchend',e=>{const t=e.changedTouches[0];if(t){x1=t.clientX;y1=t.clientY}swipeEnd()});
+$('mushaf').addEventListener('touchcancel',swipeEnd);   // some phones cancel the touch when they start scrolling
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{fit();tipShow()},150)});
 
 /* ===== 9. START ===== */
