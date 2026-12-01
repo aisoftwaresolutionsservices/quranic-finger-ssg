@@ -149,7 +149,7 @@ body.rscroll .mushaf>.top{display:none}
 footer{text-align:center;color:var(--mute);font-size:13px;padding:20px 12px}
 footer img{height:80px;background:#fff;border-radius:10px;padding:5px;display:block;margin:0 auto 6px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-#splash{position:fixed;top:0;left:0;right:0;bottom:0;overflow-y:auto;z-index:99;background:linear-gradient(#0a3fa8,#001175);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px 20px 56px;gap:6px}
+#splash{position:fixed;top:0;left:0;right:0;bottom:0;overflow-y:auto;z-index:99;background:linear-gradient(#0a3fa8,#001175);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:52px 20px 20px;gap:6px}
 #splash[hidden],#splash img[hidden]{display:none}
 #splash .appname{font-size:clamp(24px,7vw,32px);font-weight:800;color:#fff;letter-spacing:.5px;line-height:1.15;text-shadow:0 2px 8px #0007;margin-bottom:4px}
 #splash .pre{color:#f0c040;font-size:14px;letter-spacing:2px}
@@ -164,7 +164,13 @@ footer img{height:80px;background:#fff;border-radius:10px;padding:5px;display:bl
 @keyframes spl{to{width:100%}}
 #splash .cour{margin-top:8px;color:#f0c040;font-weight:700;font-size:15px;border-top:1px solid #ffffff44;padding-top:6px}
 #splash .cour[hidden]{display:none}
-#splash small{position:absolute;bottom:14px;left:0;right:0;font-size:12px;opacity:.85}
+#splash small{display:block;margin-top:14px;font-size:12px;opacity:.85;flex:none}
+/* never cut the top: empty spacers centre the content when it fits, and let it scroll when it does not */
+#splash::before,#splash::after{content:'';flex:1 0 0}
+#splash>*{flex:none}
+#splash .x{position:fixed;z-index:2}
+/* small or zoomed-in phones: shrink the pictures */
+@media (max-height:760px){#splash .applogo{width:min(28vw,120px)}#splash img.ph{width:min(28vw,118px)}#splash h2{font-size:21px}#splash p{font-size:15.5px}#splash .appname{font-size:22px}#splash{gap:3px}}
 #splash .x{position:absolute;top:12px;right:12px;background:#ffffff22;color:#fff;border:0;border-radius:20px;padding:6px 12px;font-size:14px}
 .spons{color:var(--pur);font-weight:700}
 .dtools{margin-top:3px}.dtools button{font-size:12px;padding:2px 8px;margin-right:6px;border-radius:6px;border:1px solid #2a1a00;background:#fff8}
