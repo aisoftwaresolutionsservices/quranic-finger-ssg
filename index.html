@@ -91,6 +91,33 @@ main{max-width:720px;margin:0 auto;padding:4px max(3vw,6px)}
 .tip .tx{position:absolute;top:4px;right:4px;width:32px;height:32px;border-radius:50%;border:0;background:#0000000f;font-size:15px;line-height:1}
 .mushaf.dark .tip{background:#1e1b12;color:#f4f1e8}.mushaf.dark .tip b{color:var(--gold)}.mushaf.dark .tip .tx{background:#ffffff1a}
 @keyframes tipin{from{opacity:0;transform:translateY(-4px)}}
+/* ===== READING MODE ===== */
+#toRead{background:var(--card);color:var(--pur);border:2px solid var(--pur);font-size:15px}
+.rbar{display:none;align-items:center;gap:6px;min-height:46px}
+.rbar>button{min-height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:15px;padding:0 10px;flex:none}
+#toListen{background:var(--pur);color:#fff;border-color:var(--pur)}
+#rInfo{flex:1;text-align:center;font-size:12.5px;color:var(--mute);line-height:1.25}
+#bmBtn{font-size:19px;padding:0 8px}#bmBtn.on{background:#f0c040;border-color:#c8960c}
+.rv{flex:none;display:flex;border:2px solid var(--pur);border-radius:12px;overflow:hidden}
+.rv button{border:0;min-height:38px;min-width:40px;padding:0 6px;background:var(--card);font-size:18px}.rv button.on{background:var(--pur)}
+body.read{padding-bottom:76px;overflow-anchor:none}
+body.read .speedl,body.read .speed,body.read .ctl,body.read .st,body.read #panel,body.read .info{display:none}
+body.read .rbar{display:flex}
+body.read .sh .pl{display:none}body.read .sh{cursor:default}
+body.read .pen:not([data-k=mean]):not([data-k=col]):not([data-k=big]){display:none}
+body.rscroll .mushaf>.top{display:none}
+.psep{text-align:center;font:600 12.5px/1.7 "Noto Sans",system-ui,sans-serif;color:#7a6a40;border-top:1px solid #d9c48a;border-bottom:1px solid #d9c48a;background:#f8f1dc;margin:16px -6px 8px;direction:ltr}
+.rp:first-child .psep{margin-top:0}
+.mushaf.dark .psep{background:#1c1826;color:#c9b98a;border-color:#4a3d1a}
+.bmsheet{position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));z-index:6;max-width:720px;margin:0 auto;background:var(--card);color:var(--ink);border:2px solid var(--gold);border-bottom:0;border-radius:16px 16px 0 0;padding:10px 12px 12px;max-height:55vh;overflow:auto;box-shadow:0 -8px 24px #0004}
+.bmsheet[hidden],#cg[hidden]{display:none}
+.bmh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:16px}
+.bmsheet button{font:inherit;color:inherit}
+.bmadd{width:100%;min-height:46px;border-radius:12px;border:2px dashed var(--pur);background:transparent;color:var(--pur)!important;font-weight:700!important;margin-bottom:8px}
+.bmi{display:flex;gap:6px;margin-top:6px}.bmi>button:first-child{flex:1;text-align:start;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:0 12px}
+.bx{min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+.bmn{color:var(--mute);font-size:14px;padding:6px 2px}
+#cg{position:fixed;left:12px;right:12px;bottom:calc(66px + env(safe-area-inset-bottom));z-index:6;max-width:520px;margin:0 auto;min-height:48px;border-radius:24px;border:2px solid #c8960c;background:#f0c040;color:#2a1a00;font:700 15px "Noto Sans",system-ui,sans-serif;box-shadow:0 6px 18px #0004;padding:0 16px}
 .info{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15.5px}
 .info b{color:var(--pur)}.info .ha{margin-top:6px;font-size:17px;line-height:1.6}
 .msg{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:14.5px}
@@ -111,7 +138,7 @@ main{max-width:720px;margin:0 auto;padding:4px max(3vw,6px)}
 .speed button{min-height:30px;border-radius:6px;border:2px solid #0002;font-weight:800;font-size:15px;padding:0}
 .speed .y{background:#f6e94a;color:#4a3b00}.speed .g{background:#25a244;color:#fff}.speed .rd{background:#e5322d;color:#fff}
 .speed .on{outline:3px solid #2c3e9e;outline-offset:1px;transform:scale(1.04)}
-.ctl{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:6px;margin-top:4px;align-items:center}
+.ctl{display:grid;grid-template-columns:.75fr 1.45fr .75fr 1.25fr;gap:6px;margin-top:4px;align-items:center}
 .ctl button{min-height:42px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:16px}
 #play{background:var(--pur);color:#fff;border-color:var(--pur);font-size:19px}
 .st{font-size:11.5px;color:var(--mute);text-align:center;margin-top:2px;min-height:15px;line-height:1.25}
@@ -184,9 +211,12 @@ footer a.web:active{opacity:.8}
 <div class="player"><div class="pin">
  <div class="speedl"><span>Voice Speed</span><span>سرعة القراءة</span></div>
  <div class="speed" id="speed"></div>
- <div class="ctl"><button id="prevA">‹</button><button id="play"></button><button id="nextA">›</button></div>
+ <div class="ctl"><button id="prevA">‹</button><button id="play"></button><button id="nextA">›</button><button id="toRead"></button></div>
+ <div class="rbar"><button id="toListen"></button><span id="rInfo"></span><button id="bmBtn" aria-label="Bookmarks">🔖</button><div class="rv" id="rv"><button data-v="scroll">📜</button><button data-v="page">📄</button></div></div>
  <div class="st" id="st"></div>
 </div></div>
+<div class="bmsheet" id="bm" hidden role="dialog"></div>
+<button id="cg" hidden></button>
 <audio id="audio" preload="auto"></audio>
 <audio id="mine"></audio>
 <script>
@@ -229,7 +259,7 @@ const T={
   cmpT:'Kwatanta muryarka da ta mai karatu',s1:'1. Saurari ayar',s2:'● 2. Naɗi muryarka',stop:'■ Tsaya',s3:'▶ 3. Kwatanta',
   pick:'Zaɓi aya da farko — taɓa lambar aya a shafin.',recNow:'Ana naɗawa… karanta ayar yanzu.',recOk:'An naɗa. Danna Kwatanta.',noRec:'Ka naɗa muryarka tukuna.',
   micErr:'Ba a samu makirufo ba. A shafin gaskiya zai yi aiki idan ka ba da izini.',dl:'⬇ Sauke sautin surar (MP3)',
-  rep:'Maimaitawa {a}/{b}',turn:'Lokacinka ne — karanta',gap:'Ba ni lokaci',warshAudio:'GWAJI: sautin Warsh ba ya cikin gwajin nan. A shafin gaskiya za a ji Sheikh Ibrahim Al-Dosary (Warsh).',warshMean:'Fassara (lambar Hafs {h})',white:'Bango fari',black:'Bango baƙi',loopOff:'Maimaita sura: A\'a',loopOn:'Maimaita sura: Ee',again:'Ana maimaita Suratu {s} — karo na {n}.',tapSur:'Ana karanta Suratu {s}, sannan za a ci gaba da surori masu biyo baya.',tapSurLoop:'Ana karanta Suratu {s}, kuma za a maimaita ta har ka danna Dakata.',endAll:'An kammala karatu har zuwa An-Nas. Ma sha Allah!',warshOnly:'Warsh da Kano suna Juz 30 kaɗai a yanzu (An-Naba zuwa An-Nas).',loading:'Ana buɗe Alƙur\'ani…',big:'Babban rubutu',exact:'Shafi kamar Mushaf',
+  rep:'Maimaitawa {a}/{b}',turn:'Lokacinka ne — karanta',gap:'Ba ni lokaci',warshAudio:'GWAJI: sautin Warsh ba ya cikin gwajin nan. A shafin gaskiya za a ji Sheikh Ibrahim Al-Dosary (Warsh).',warshMean:'Fassara (lambar Hafs {h})',white:'Bango fari',black:'Bango baƙi',loopOff:'Maimaita sura: A\'a',loopOn:'Maimaita sura: Ee',again:'Ana maimaita Suratu {s} — karo na {n}.',tapSur:'Ana karanta Suratu {s}, sannan za a ci gaba da surori masu biyo baya.',tapSurLoop:'Ana karanta Suratu {s}, kuma za a maimaita ta har ka danna Dakata.',endAll:'An kammala karatu har zuwa An-Nas. Ma sha Allah!',read:'📖 Karatu',listenB:'🎧 Saurara',vScroll:'Gungura ƙasa',vPage:'Shafi-shafi',bm:'Alamomin shafi',bmAdd:'＋ Sa alama a wannan shafi',bmDel:'✓ Akwai alama — cire ta',bmNone:'Babu alama tukuna. Danna sama don sa alama.',cont:'📖 Ci gaba daga {p}',warshOnly:'Warsh da Kano suna Juz 30 kaɗai a yanzu (An-Naba zuwa An-Nas).',loading:'Ana buɗe Alƙur\'ani…',big:'Babban rubutu',exact:'Shafi kamar Mushaf',
   src:'Shafuka: tsarin Mushafin Madina (layi 15). Tajwidi: Quran.com. Fassara: Sheikh Abubakar Mahmud Gumi. Sauti: EveryAyah.',
   L:{m6:'Madd lāzim — 6',m4:'Madd wājib — 4/5',mj:'Madd jā\'iz — 2/4/6',m2:'Madd ṭabī\'ī — 2',q:'Qalqala',gn:'Ghunna',ik:'Ikhfā\'',iq:'Iqlāb',dg:'Idghām da ghunna',dn:'Idghām ba ghunna',dm:'Idghām mutajānisain',sl:'Ba a furtawa'}},
  en:{tag:'Tap a word to hear it — your finger is the Qur\'an pen',tajweed:'Tajweed',mean:'Meaning',cmp:'Voice compare',reciter:'Reciter',repeat:'Repeat',listen:'Listen',
@@ -242,7 +272,7 @@ const T={
   cmpT:'Compare your voice with the qari',s1:'1. Hear the ayah',s2:'● 2. Record yourself',stop:'■ Stop',s3:'▶ 3. Compare',
   pick:'Choose an ayah first — tap an ayah number on the page.',recNow:'Recording… recite the ayah now.',recOk:'Recorded. Press Compare.',noRec:'Record your voice first.',
   micErr:'No microphone here. It works on the live site once you allow it.',dl:'⬇ Download surah sound (MP3)',
-  rep:'Repeat {a}/{b}',turn:'Your turn — recite',gap:'Give me time',warshAudio:'DEMO: Warsh sound is not in this demo. The live site plays Sheikh Ibrahim Al-Dosary (Warsh).',warshMean:'Meaning (Hafs number {h})',white:'White page',black:'Black page',loopOff:'Repeat surah: No',loopOn:'Repeat surah: Yes',again:'Repeating Surah {s} — round {n}.',tapSur:'Playing Surah {s}, then continuing with the next surahs.',tapSurLoop:'Playing Surah {s} and repeating it until you press Pause.',endAll:'Finished — up to An-Nas. Ma sha Allah!',warshOnly:'Warsh and Kano cover Juz 30 only for now (An-Naba to An-Nas).',loading:'Opening the Qur\'an…',big:'Big text',exact:'Exact Mushaf page',
+  rep:'Repeat {a}/{b}',turn:'Your turn — recite',gap:'Give me time',warshAudio:'DEMO: Warsh sound is not in this demo. The live site plays Sheikh Ibrahim Al-Dosary (Warsh).',warshMean:'Meaning (Hafs number {h})',white:'White page',black:'Black page',loopOff:'Repeat surah: No',loopOn:'Repeat surah: Yes',again:'Repeating Surah {s} — round {n}.',tapSur:'Playing Surah {s}, then continuing with the next surahs.',tapSurLoop:'Playing Surah {s} and repeating it until you press Pause.',endAll:'Finished — up to An-Nas. Ma sha Allah!',read:'📖 Read',listenB:'🎧 Listen',vScroll:'Scroll down',vPage:'Page by page',bm:'Bookmarks',bmAdd:'＋ Bookmark this page',bmDel:'✓ Bookmarked — remove',bmNone:'No bookmarks yet. Tap above to add one.',cont:'📖 Continue from {p}',warshOnly:'Warsh and Kano cover Juz 30 only for now (An-Naba to An-Nas).',loading:'Opening the Qur\'an…',big:'Big text',exact:'Exact Mushaf page',
   src:'Pages: Madinah Mushaf line layout (15 lines). Tajweed: Quran.com. Meaning: Sheikh Abubakar Mahmud Gumi (Hausa). Audio: EveryAyah.',
   L:{m6:'Necessary madd — 6',m4:'Obligatory madd — 4/5',mj:'Permissible madd — 2/4/6',m2:'Natural madd — 2',q:'Qalqalah',gn:'Ghunnah',ik:'Ikhfa\'',iq:'Iqlab',dg:'Idgham with ghunnah',dn:'Idgham without ghunnah',dm:'Idgham (similar letters)',sl:'Not pronounced'}}
 };
@@ -254,7 +284,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 
 /* ===== 3. STATE + SAVED SETTINGS (this phone only) ===== */
 let D=null,AY=[],ayPage={};                       // AY = reading order [{s,a}] (a:0 = Bismillah)
-let st={pg:-1,sel:null,lang:'ha',sp:1,r:1,gap:false,col:true,mean:true,rec:CONFIG.RECITERS[0][0],panel:'',big:innerWidth<600,bfs:30,dark:false,loop:false,riw:'hafs'};
+let st={pg:-1,sel:null,lang:'ha',sp:1,r:1,gap:false,col:true,mean:true,rec:CONFIG.RECITERS[0][0],panel:'',big:innerWidth<600,bfs:30,dark:false,loop:false,riw:'hafs',mode:'listen',rview:'scroll',rpg:null,rriw:'hafs',bm:[]};
 try{const sv=localStorage.getItem(CONFIG.STORE);if(sv)Object.assign(st,JSON.parse(sv));
  else{const o=JSON.parse(localStorage.getItem('dqf.v1')||'{}');delete o.pg;delete o.sel;delete o.riw;Object.assign(st,o)}}catch(e){}   // keep old Juz-30 settings, but not its page position
 if(!CONFIG.RECITERS.some(r=>r[0]===st.rec))st.rec=CONFIG.RECITERS[0][0];
@@ -318,8 +348,96 @@ function meaning(s,a){
  return fill(L().warshMean,{h:m[0]+':'+m[1].join(', ')})+' — '+m[1].map(h=>D.ha[m[0]+':'+h]||'').join(' ');
 }
 const JUZ=[1,22,42,62,82,102,121,142,162,182,201,222,242,262,282,302,322,342,362,382,402,422,442,462,482,502,522,542,562,582];   // first page of each juz
+/* ===== READING MODE helpers ===== */
+const isRead=()=>st.mode==='read';
+const scrollMode=()=>isRead()&&st.rview!=='page';      // Reading + long scroll
+const juzOf=P=>isW()?30:JUZ.filter(x=>x<=P.p).length;
+const pageSur=P=>[...new Set(P.l.filter(x=>x[0]==='w').flatMap(x=>x[1].filter(i=>i[0]!=='r').map(i=>i[0])))];
+function pageLabel(i,long){const P=RW.pages[i];if(!P)return '';return L().page+' '+P.p+(long?' · '+pageSur(P).map(s=>D.sur[s].tr).join(' · '):'')+' · Juz '+juzOf(P)}
+function pgClasses(){const g=$('pg');g.classList.toggle('plain',!st.col||isW());g.classList.toggle('warsh',st.riw==='warsh');g.classList.toggle('kanop',st.riw==='kano');g.classList.toggle('big',st.big||isW());g.style.setProperty('--bfs',st.bfs+'px')}
+let R0=0,R1=-1;                                        // first/last page currently drawn in the scroll view
+const blockHtml=i=>`<div class="rp" data-i="${i}"><div class="psep">${esc(pageLabel(i,true))}</div>${pageHtml(i)}</div>`;
+function drawScroll(c){                                // draw a few pages around page c, then scroll to c
+ R0=Math.max(0,c-1);R1=Math.min(RW.pages.length-1,c+2);
+ let h='';for(let i=R0;i<=R1;i++)h+=blockHtml(i);
+ $('pg').innerHTML=h;pgClasses();fit();mark();
+ $('selS').value=String(pageSur(RW.pages[c])[0]);
+ const el=$('pg').querySelector('.rp[data-i="'+c+'"]');
+ if(el){const t=document.querySelector('.tools');window.scrollTo(0,el.getBoundingClientRect().top+window.pageYOffset-(t?t.offsetHeight:0)-2)}   // the tools bar stays pinned at the top
+ updateRead();
+}
+const toolsBottom=()=>{const t=document.querySelector('.tools');return t?t.getBoundingClientRect().bottom:0};
+/* while scrolling: add the next page before the reader reaches the end, drop far pages, track the current page */
+let ticking=false;
+window.addEventListener('scroll',()=>{if(!scrollMode()||ticking||!D)return;ticking=true;requestAnimationFrame(()=>{ticking=false;onScroll()})},{passive:true});
+function onScroll(){
+ const pg=$('pg'),H=innerHeight,first=pg.firstElementChild,last=pg.lastElementChild;if(!first||!first.classList.contains('rp'))return;
+ if(last.getBoundingClientRect().bottom<H*2.5&&R1<RW.pages.length-1){
+  R1++;last.insertAdjacentHTML('afterend',blockHtml(R1));fit(pg.lastElementChild);mark();
+  if(R1-R0>6){const f=pg.firstElementChild,h=f.offsetHeight;f.remove();R0++;window.scrollBy(0,-h)}
+ }else if(first.getBoundingClientRect().top>-H*1.5&&R0>0){
+  R0--;first.insertAdjacentHTML('beforebegin',blockHtml(R0));const nb=pg.firstElementChild;fit(nb);mark();window.scrollBy(0,nb.offsetHeight);
+  if(R1-R0>6){pg.lastElementChild.remove();R1--}
+ }
+ const tb=toolsBottom()+40;let curB=pg.firstElementChild;
+ for(const b of pg.children){if(b.getBoundingClientRect().top<=tb)curB=b;else break}
+ const i=+curB.dataset.i;
+ if(i!==st.pg){st.pg=i;st.rpg=i;st.rriw=st.riw;$('selS').value=String(pageSur(RW.pages[i])[0]);updateRead();saveSoon()}
+}
+let svT=0;function saveSoon(){clearTimeout(svT);svT=setTimeout(save,800)}
+function updateRead(){
+ if(!D||!RW)return;const l=L();
+ $('rInfo').textContent=pageLabel(st.pg);
+ $('bmBtn').classList.toggle('on',st.bm.some(b=>b.r===st.riw&&b.i===st.pg));
+ document.querySelectorAll('#rv button').forEach(b=>{const on=(b.dataset.v==='page')===(st.rview==='page');b.classList.toggle('on',on);b.title=b.ariaLabel=b.dataset.v==='page'?l.vPage:l.vScroll});
+}
+function modeClasses(){document.body.classList.toggle('read',isRead());document.body.classList.toggle('rscroll',scrollMode())}
+function setMode(m){
+ if(m===st.mode)return;
+ const last=st.rpg,lastR=st.rriw;
+ playing=false;stopAll();st.mode=m;modeClasses();status();
+ if(isRead()){st.rpg=st.pg;st.rriw=st.riw}
+ save();drawPage();updateRead();bmSheet(false);
+ if(isRead()&&last!=null&&lastR===st.riw&&last!==st.pg&&RW.pages[last])showCont(last);   // "Ci gaba" from the last page read
+ else $('cg').hidden=true;
+}
+let cgT=0;
+function showCont(i){const b=$('cg');b.textContent=fill(L().cont,{p:pageLabel(i,true)});b.dataset.i=i;b.hidden=false;clearTimeout(cgT);cgT=setTimeout(()=>b.hidden=true,10000)}
+$('cg').onclick=()=>{const i=+$('cg').dataset.i;$('cg').hidden=true;goPage(i)};
+/* bookmarks: kept on this phone only */
+function bmSheet(open){
+ const sh=$('bm');if(open===false){sh.hidden=true;return}
+ const l=L(),has=st.bm.some(b=>b.r===st.riw&&b.i===st.pg);
+ const mine=st.bm.filter(b=>b.r===st.riw&&RW.pages[b.i]).sort((a,b)=>a.i-b.i);
+ sh.innerHTML=`<div class="bmh"><b>🔖 ${esc(l.bm)}</b><button class="bx" data-x="close" aria-label="Close">✕</button></div>`+
+  `<button class="bmadd" data-x="toggle">${esc(has?l.bmDel:l.bmAdd)}</button>`+
+  (mine.length?mine.map(b=>`<div class="bmi"><button data-x="go" data-i="${b.i}">${esc(pageLabel(b.i,true))}</button><button class="bx" data-x="del" data-i="${b.i}" aria-label="Remove">✕</button></div>`).join(''):`<div class="bmn">${esc(l.bmNone)}</div>`);
+ sh.hidden=false;
+}
+$('bm').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;const x=b.dataset.x,i=+b.dataset.i;
+ if(x==='close'){bmSheet(false);return}
+ if(x==='toggle'){const k=st.bm.findIndex(m=>m.r===st.riw&&m.i===st.pg);if(k>=0)st.bm.splice(k,1);else{st.bm.push({r:st.riw,i:st.pg});if(st.bm.length>60)st.bm.shift()}save();updateRead();bmSheet(true);return}
+ if(x==='del'){st.bm=st.bm.filter(m=>!(m.r===st.riw&&m.i===i));save();updateRead();bmSheet(true);return}
+ if(x==='go'){bmSheet(false);goPage(i)}
+};
+$('bmBtn').onclick=()=>{if($('bm').hidden)bmSheet(true);else bmSheet(false)};
+$('toRead').onclick=()=>setMode('read');
+$('toListen').onclick=()=>setMode('listen');
+$('rv').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;if(v===st.rview)return;st.rview=v;modeClasses();save();drawPage();updateRead();if(v==='page')window.scrollTo({top:$('mushaf').offsetTop-8})};
 function drawPage(){
+ if(scrollMode()){drawScroll(st.pg);return}
  const P=RW.pages[st.pg],l=L();
+ $('pg').innerHTML=pageHtml(st.pg);pgClasses();
+ if(isRead()){st.rpg=st.pg;st.rriw=st.riw}
+ $('pgNo').textContent=`${l.page} ${P.p}`;
+ const ss=pageSur(P);
+ $('pgSur').textContent='Juz '+juzOf(P)+' · '+ss.map(s=>D.sur[s].tr).join(' · ');
+ $('selS').value=String(ss[0]);
+ mark();fit();updateRead();
+}
+function pageHtml(i){
+ const P=RW.pages[i];
  let h='';
  for(const ln of P.l){
   if(ln[0]==='h'){const su=D.sur[ln[1]];h+=`<div class="sh" role="button" tabindex="0" data-s="${ln[1]}"><span>سُورَةُ ${esc(su.ar)}</span><span class="pl">▶</span></div>`}
@@ -336,19 +454,13 @@ function drawPage(){
            :`<span class="e" tabindex="0" data-s="${s}" data-a="${a}">${isW()?'':'۝'}${AR(a)}</span>`;
   }).join(' ')+'</div>';
  }
- $('pg').innerHTML=h;
- $('pg').classList.toggle('plain',!st.col||isW());$('pg').classList.toggle('warsh',st.riw==='warsh');$('pg').classList.toggle('kanop',st.riw==='kano');$('pg').classList.toggle('big',st.big||isW());$('pg').style.setProperty('--bfs',st.bfs+'px');
- $('pgNo').textContent=`${l.page} ${P.p}`;
- const ss=[...new Set(P.l.filter(x=>x[0]==='w').flatMap(x=>x[1].filter(i=>i[0]!=='r').map(i=>i[0])))];
- $('pgSur').textContent='Juz '+(isW()?30:JUZ.filter(x=>x<=P.p).length)+' · '+ss.map(s=>D.sur[s].tr).join(' · ');
- $('selS').value=String(ss[0]);
- mark();fit();
+ return h;
 }
 /* fit every line to the page width, like the printed Mushaf */
-function fit(){
+function fit(root){
  const box=$('pg');if(st.big||isW())return;const W=box.clientWidth,base=Math.max(18,Math.min(34,W/13.2));
  box.style.setProperty('--fs',base+'px');
- box.querySelectorAll('.ln').forEach(ln=>{
+ (root||box).querySelectorAll('.ln').forEach(ln=>{
   ln.className='ln';ln.style.fontSize=base+'px';
   const kids=[...ln.children],need=kids.reduce((t,k)=>t+k.offsetWidth,0)+base*.18*(kids.length-1);
   if(need>W)ln.style.fontSize=(base*W/need*.985)+'px';
@@ -432,6 +544,7 @@ function words(){
  if(sponsorActive()){const S=CONFIG.SPONSOR;$('sponsFoot').textContent=(st.lang==='en'?'Presented by ':'Tare da gudummawar ')+S.name+(S.courtesy&&S.courtesy[st.lang]?' · '+S.courtesy[st.lang]:'');$('sponsFoot').hidden=false}
  $('selS').innerHTML=(D&&RW?RW.list:[]).map(s=>`<option value="${s}">${s}. ${esc(D.sur[s].tr)} — ${esc(D.sur[s].ar)}</option>`).join('');
  pens();speedBar();panel();status();tools();
+ $('toRead').textContent=l.read;$('toListen').textContent=l.listenB;modeClasses();updateRead();
 }
 /* A− / A+ and the white/black page switch: always at the top while scrolling */
 function tools(){
@@ -528,6 +641,7 @@ function tapWord(s,a,p,el){
 }
 /* tap an ayah number: select it, show meaning, play it with repeats */
 function tapAyah(s,a){
+ if(isRead()&&playing&&AY[cur]&&AY[cur].s===s&&AY[cur].a===a){playing=false;stopAll();status();mark();return}   // Reading: tap the same ayah again = stop
  st.sel={s,a};save();note('');info();
  const i=AY.findIndex(x=>x.s===s&&x.a===a);
  playing=true;cur=i;rep=1;playCur(true);
@@ -537,11 +651,11 @@ function playCur(single){
  phase='';status();mark();
  prefetch(cur+1);
  playSrc(ayahSrc(it.s,it.a),ms=>{
-  const R=it.a?st.r:1;
+  const R=it.a&&!isRead()?st.r:1;                  // Reading mode: each ayah plays once
   const next=()=>{phase='';if(rep<R){rep++;playCur(single);return}
    rep=1;if(single&&it.a){playing=false;status();mark();return}
    advance()};
-  if(st.gap&&it.a){phase='turn';status();timer=setTimeout(next,Math.min(ms*1.2,30000))}else next();
+  if(st.gap&&it.a&&!isRead()){phase='turn';status();timer=setTimeout(next,Math.min(ms*1.2,30000))}else next();
  });
 }
 function advance(){
@@ -551,7 +665,7 @@ function advance(){
  const it=AY[cur];
  if(it.a){st.sel={s:it.s,a:it.a};info()}
  const pg=ayPage[it.s+':'+(it.a||1)];
- if(pg!==st.pg){st.pg=pg;drawPage()}
+ if(pg!==st.pg){st.pg=pg;if(!(scrollMode()&&$('pg').querySelector('.rp[data-i="'+pg+'"]')))drawPage()}
  save();playCur(false);
 }
 
@@ -577,7 +691,7 @@ function compare(){
 /* ===== 8. EVENTS ===== */
 $('pg').addEventListener('click',e=>{
  const w=e.target.closest('.w'),en=e.target.closest('.e'),sh=e.target.closest('.sh');
- if(sh){unlock();tapSurah(+sh.dataset.s);return}
+ if(sh){if(isRead())return;unlock();tapSurah(+sh.dataset.s);return}   // Reading: surah titles do not start a recitation
  if(w){unlock();tapWord(+w.dataset.s,+w.dataset.a,+w.dataset.p,w)}
  else if(en){unlock();tapAyah(+en.dataset.s,+en.dataset.a)}
 });
@@ -621,7 +735,7 @@ function step(d){
 function surStart(x){const i=AY.findIndex(y=>y.s===x&&y.a===0);return i>=0?i:AY.findIndex(y=>y.s===x&&y.a===1)}
 function tapSurah(x){st.sel={s:x,a:1};save();info();loops=0;playing=true;rep=1;cur=surStart(x);note(fill(st.loop?L().tapSurLoop:L().tapSur,{s:D.sur[x].tr}));playCur(false)}
 function firstOnPage(){const ln=RW.pages[st.pg].l.find(x=>x[0]==='w');const it=ln[1].find(i=>i[0]!=='r');return{s:it[0],a:it[1]}}
-function goPage(n){if(n<0||n>=RW.pages.length)return;st.pg=n;save();drawPage();window.scrollTo({top:$('mushaf').offsetTop-8})}
+function goPage(n){if(n<0||n>=RW.pages.length)return;st.pg=n;if(isRead()){st.rpg=n;st.rriw=st.riw}save();drawPage();if(!scrollMode())window.scrollTo({top:$('mushaf').offsetTop-8})}
 $('fzPlus').onclick=()=>size(2);$('fzMinus').onclick=()=>size(-2);
 $('riw').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.r===st.riw)return;playing=false;stopAll();
  const cs=firstOnPage().s;                       // stay on the same surah when switching
@@ -634,7 +748,7 @@ $('selS').onchange=e=>{const v=+e.target.value;st.sel={s:v,a:1};goPage(ayPage[v+
 $('lang').onclick=()=>{st.lang=st.lang==='ha'?'en':'ha';save();words();drawPage();info()};
 let x0=null;
 $('mushaf').addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
-$('mushaf').addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>70)goPage(st.pg+(dx>0?1:-1))});
+$('mushaf').addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(scrollMode())return;if(Math.abs(dx)>70)goPage(st.pg+(dx>0?1:-1))});
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{fit();tipShow()},150)});
 
 /* ===== 9. START ===== */
