@@ -3,11 +3,11 @@
    2. Every other file from this site (the recitation MP3s) is saved the first time it plays,
       so a surah listened to once works offline afterwards — and nobody downloads 43 MB on day one.
    3. Change VERSION whenever you upload a new index.html or data file, so phones fetch the new copy. */
-const VERSION = 'dqf-ssg-v6';
+const VERSION = 'dqf-ssg-v7';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'data/quran.json',
   'fonts/ScheherazadeNew.woff2', 'fonts/ScheherazadeNew-Bold.woff2', 'fonts/Ruwudu-Bold.woff2', 'fonts/KFGQPC-Warsh.woff2',
-  'img/icon-192.png', 'img/icon-512.png', 'img/logo-full.png', 'img/sponsor.jpg',
+  'img/icon-192.png', 'img/icon-512.png', 'img/logo-full.png', 'img/ais-mark.png', 'img/sponsor.jpg',
   'audio/bas.mp3', 'audio/w/bas.mp3'
 ];
 

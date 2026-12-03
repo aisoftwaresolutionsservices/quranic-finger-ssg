@@ -164,7 +164,10 @@ footer img{height:80px;background:#fff;border-radius:10px;padding:5px;display:bl
 @keyframes spl{to{width:100%}}
 #splash .cour{margin-top:8px;color:#f0c040;font-weight:700;font-size:15px;border-top:1px solid #ffffff44;padding-top:6px}
 #splash .cour[hidden]{display:none}
-#splash small{display:block;margin-top:14px;font-size:12px;opacity:.85;flex:none}
+#splash small{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;font-size:12px;line-height:1.35;text-align:start;flex:none}
+#splash small .aism{width:44px;height:auto;border-radius:10px;background:#fff;padding:2px;flex:none}
+#splash small i{color:#f0c040;font-style:normal}
+footer .tagl{color:var(--pur);font-style:normal;font-weight:600}
 /* never cut the top: empty spacers centre the content when it fits, and let it scroll when it does not */
 #splash::before,#splash::after{content:'';flex:1 0 0}
 #splash>*{flex:none}
@@ -195,7 +198,7 @@ footer a.web:active{opacity:.8}
  <div class="who"></div>
  <div class="cour" hidden></div>
  <div class="bar"><i></i></div>
- <small>Powered by AHLIY IMAM SOFTWARE SOLUTIONS (A.I. Software Solutions)</small>
+ <small><img class="aism" src="img/ais-mark.png" alt="ais"><span>Powered by <b>AHLIY IMAM Software Solutions</b><br><i>Digital Transformation — From Manual to Smart</i></span></small>
 </div>
 <div class="demo" id="demo" hidden></div>
 <main>
@@ -217,7 +220,7 @@ footer a.web:active{opacity:.8}
  <div id="panel"></div>
  <div class="info" id="info"></div>
 </main>
-<footer><img id="logo2" alt="AHLIY IMAM" hidden><span class="spons" id="sponsFoot" hidden></span><br><b>AHLIY IMAM SOFTWARE SOLUTIONS (A.I. Software Solutions)</b><br><a class="web" href="https://sites.google.com/view/aisoftwaressolutions" target="_blank" rel="noopener">🌐 Visit our website</a><br><span id="tSrc"></span></footer>
+<footer><img id="logo2" alt="AHLIY IMAM Software Solutions logo" hidden><span class="spons" id="sponsFoot" hidden></span><br><b>AHLIY IMAM Software Solutions</b><br><i class="tagl">Digital Transformation — From Manual to Smart</i><br><a class="web" href="https://sites.google.com/view/aisoftwaressolutions" target="_blank" rel="noopener">🌐 Visit our website</a><br><span id="tSrc"></span></footer>
 <div class="player"><div class="pin">
  <div class="speedl"><span>Voice Speed</span><span>سرعة القراءة</span></div>
  <div class="speed" id="speed"></div>
